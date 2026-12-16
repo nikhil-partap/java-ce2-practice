@@ -92,6 +92,8 @@ button[disabled] { cursor: default; }
 .scheme { font: 600 15px/1.3 var(--sans); color: var(--faded); font-variant-numeric: tabular-nums; }
 .letter { font: 600 36px/1 var(--serif); top: 24px; }
 .lead { font: 400 18px/1.55 var(--serif); max-width: 62ch; margin: 8px 0 18px; }
+.part { font-size: 16px; margin: 22px 0 0; }
+.part + .lead { margin: 4px 0 14px; }
 .today { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .today .bar { flex: 0 1 180px; }
 .bar { height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; }

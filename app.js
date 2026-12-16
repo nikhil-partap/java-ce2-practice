@@ -295,6 +295,12 @@
 
   // Topics in the lecture order of the course handout: each has coding steps and a small set of MCQs.
   var TOPICS = window.STAGES, STEPS = window.STEPS;
+  // The exam questions: the four TestPad assignments the paper is taken from, one set per assignment.
+  var SETS = window.EXAM_SETS, EXAM = window.EXAM;
+  SETS.forEach(function (t) {
+    t.steps = EXAM.filter(function (s) { return s.stage === t.id; });
+    t.steps.forEach(function (s) { s.topic = t; });
+  });
   TOPICS.forEach(function (t) {
     t.questions = (window.MCQ.filter(function (m) { return m.id === t.id; })[0] || { questions: [] }).questions;
     t.questions.forEach(function (q, i) { q.id = 'mcq-' + t.id + '-' + i; q.topic = t; });
@@ -316,13 +322,13 @@
     if (!list.length && again) list = shuffle(pool).slice(0, n);
     return list.sort(function (a, b) { return a.l - b.l; });
   }
-  // Mock paper in the real format: 5 MCQs, then two 5-mark programs (one on collections, one on threads) and one 10-mark program.
+  // Mock paper in the real format: 5 MCQs, then two 5-mark programs and one 10-mark program, all from the exam questions.
   // It starts with empty editors, shows no hints or solutions, and counts 60 minutes.
   var MOCK = 'Mock paper, MCQs', mock = null;
   function mockStart() {
-    function one(kind, topics) { return shuffle(STEPS.filter(function (s) { return s.kind === kind && topics.indexOf(s.stage) >= 0; }))[0]; }
+    function some(kind, n) { return shuffle(EXAM.filter(function (s) { return s.kind === kind; })).slice(0, n); }
     mock = { t0: Date.now(), mcq: 0, code: {}, done: {},
-      picks: [one('exam5', ['lists', 'maps', 'sort']), one('exam5', ['threads', 'life', 'sync']), one('exam10', TOPICS.map(function (t) { return t.id; }))] };
+      picks: some('exam5', 2).concat(some('exam10', 1)) };
     quiz(shuffle(ALL).slice(0, 5), MOCK, null);
   }
   function mockLeft() { var m = 60 - Math.floor((Date.now() - mock.t0) / 60000); return m > 0 ? m + ' min left' : 'Time is over'; }
@@ -334,7 +340,7 @@
     mock.picks.forEach(function (s, k) {
       var m = KIND[s.kind][1], ok = mock.done[s.n];
       if (ok) total += m;
-      list.appendChild(h('button', { class: 'who', onclick: function () { stepPage(STEPS.indexOf(s), true); } },
+      list.appendChild(h('button', { class: 'who', onclick: function () { stepPage(s, true); } },
         h('span', { class: 'who-n' }, 'Q' + (k + 6) + '. ' + s.title), h('span', { class: 'faded' }, ok ? m + ' of ' + m + ' marks' : s.n in mock.code ? 'started, ' + m + ' marks' : m + ' marks')));
     });
     show(top('w-narrow', mockClock(), homeBtn()), h('main', { class: 'sheet narrow' }, paperHead(),
@@ -362,18 +368,25 @@
     onKey = null; atHome = true; goBack = null; mock = null;
     var wrong = wrongList(), tc = todayCount(), days = streak(), todo = left(ALL);
     var nextQ = TOPICS.filter(function (t) { return doneCount(t) < t.questions.length; })[0] || TOPICS[0];
-    var ni = nextStep(), ns = STEPS[ni], done = STEPS.filter(solvedStep).length;
+    var ns = nextStep(STEPS), done = STEPS.filter(solvedStep).length, nx = nextStep(EXAM), xdone = EXAM.filter(solvedStep).length;
 
     var secA = h('section', { class: 'sec has-mg' },
       h('span', { class: 'mg letter' }, 'A'),
       h('div', { class: 'sec-h' }, h('h2', {}, 'Coding'), h('span', { class: 'scheme' }, '2 × 5 + 1 × 10 = 20 marks')),
-      h('p', { class: 'lead' }, done === STEPS.length ? 'Every step is solved. Take a mock paper, or repeat any step.' : 'Next: ' + ns.title + '. ' + KIND[ns.kind][0] + ', ' + KIND[ns.kind][2] + '.'),
+      h('h3', { class: 'part' }, 'Learn: ' + STEPS.length + ' short steps'),
+      h('p', { class: 'lead' }, done === STEPS.length ? 'Every step is solved. Go on with the exam questions.' : 'Next: ' + ns.title + '. ' + KIND[ns.kind][0] + ', ' + KIND[ns.kind][2] + '.'),
       h('div', { class: 'acts' },
-        h('button', { class: 'btn primary', id: 'go', onclick: function () { stepPage(ni); } }, done ? 'Continue with step ' + (ni + 1) : 'Start with step 1'),
+        h('button', { class: 'btn' + (done < STEPS.length ? ' primary' : ''), id: 'go', onclick: function () { stepPage(ns); } }, (done ? 'Continue with step ' : 'Start with step ') + (STEPS.indexOf(ns) + 1)),
         h('button', { class: 'btn', onclick: stepList }, 'All steps'),
-        h('button', { class: 'btn', onclick: sheet }, 'Syntax sheet'),
-        h('button', { class: 'btn', onclick: mockStart }, 'Mock paper')),
+        h('button', { class: 'btn', onclick: sheet }, 'Syntax sheet')),
       h('div', { class: 'today' }, h('span', {}, done + ' of ' + STEPS.length + ' steps done'), bar(done / STEPS.length * 100, done === STEPS.length ? 'full' : '')),
+      h('h3', { class: 'part' }, 'Exam questions: your 4 TestPad assignments'),
+      h('p', { class: 'lead' }, xdone === EXAM.length ? 'All ' + EXAM.length + ' questions are solved. Take a mock paper.' : 'The programs in the paper come from these ' + EXAM.length + '. Next: ' + nx.title + ' (' + nx.topic.title + ').'),
+      h('div', { class: 'acts' },
+        h('button', { class: 'btn' + (done === STEPS.length ? ' primary' : ''), onclick: function () { stepPage(nx); } }, xdone ? 'Next exam question' : 'First exam question'),
+        h('button', { class: 'btn', onclick: examList }, 'All exam questions'),
+        h('button', { class: 'btn', onclick: mockStart }, 'Mock paper')),
+      h('div', { class: 'today' }, h('span', {}, xdone + ' of ' + EXAM.length + ' exam questions done'), bar(xdone / EXAM.length * 100, xdone === EXAM.length ? 'full' : '')),
       h('div', { class: 'today' }, h('span', {}, 'Today: ' + tc + ' of ' + GOAL), bar(tc / GOAL * 100, tc >= GOAL ? 'full' : ''),
         h('span', { class: 'faded' }, days > 1 ? days + '-day streak' : days === 1 ? 'First day of a streak' : 'No streak yet')));
 
@@ -389,7 +402,7 @@
     rows.appendChild(h('div', { class: 'syl-r head has-mg' }, h('span', { class: 'mg lbl' }, 'Lect'), h('span', {}, 'Topic'), h('span', {}, 'Coding'), h('span', {}, 'Theory')));
     TOPICS.forEach(function (t) {
       var d = t.steps.filter(solvedStep).length, n = t.steps.length, m = doneCount(t), mn = t.questions.length;
-      var to = STEPS.indexOf(t.steps.filter(function (s) { return !solvedStep(s); })[0] || t.steps[0]);
+      var to = nextStep(t.steps);
       rows.appendChild(h('div', { class: 'syl-r has-mg' },
         h('span', { class: 'mg num lect' }, t.lect),
         h('div', { class: 'syl-t' }, h('div', { class: 'syl-title' }, t.title), h('div', { class: 'ui faded' }, t.sub)),
@@ -514,7 +527,7 @@
     exam5: ['Exam question, 5 marks', 5, 'about 12 minutes'], exam10: ['Exam question, 10 marks', 10, 'about 25 minutes'] };
   function stepState(s) { return S.q['c-' + s.n]; }
   function solvedStep(s) { var x = stepState(s); return !!(x && x.ok); }
-  function nextStep() { for (var i = 0; i < STEPS.length; i++) if (!solvedStep(STEPS[i])) return i; return 0; }
+  function nextStep(list) { return list.filter(function (s) { return !solvedStep(s); })[0] || list[0]; }
 
   // Running Java: all test cases go in one request, run by HARNESS (tools/harness.java). Judge0 first (about 2 seconds),
   // Wandbox if it does not answer (slower). Both are free public services, so only the code and the test inputs are sent.
@@ -556,24 +569,30 @@
   function bare(code) { return code.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"/g, ' '); }   // without comments and strings
 
   function stepList() {
+    listPage(STEPS, TOPICS, 'Coding, step by step', 'step', 'Every topic starts with code you only have to complete and climbs, one small step at a time, to writing a whole part yourself.');
+  }
+  function examList() {
+    listPage(EXAM, SETS, 'Exam questions', 'question', 'All questions of your four TestPad assignments, with the method header TestPad gives you. The programs in the paper come from these. The marks here are an estimate by difficulty.');
+  }
+  function listPage(list, groups, title, word, lead) {
     onKey = null; atHome = false; goBack = home; mock = null;
-    var wrap = h('div', {}), done = STEPS.filter(solvedStep).length, next = nextStep();
-    TOPICS.forEach(function (t) {
-      wrap.appendChild(h('h3', { class: 'grp' }, t.title));
-      t.steps.forEach(function (s) {
-        var i = STEPS.indexOf(s), x = stepState(s);
-        wrap.appendChild(h('button', { class: 'tq has-mg', onclick: function () { stepPage(i); } },
-          h('span', { class: 'mg num' }, i + 1),
-          h('span', { class: 'tq-t' }, h('b', {}, s.title + '. '), KIND[s.kind][0]),
-          h('span', { class: 'tq-s' }, x && x.ok ? tick() : x ? h('span', { class: 'faded' }, 'tried') : i === next ? h('span', { class: 'faded' }, 'next') : null)));
+    var wrap = h('div', {}), done = list.filter(solvedStep).length, next = nextStep(list), exam = list === EXAM;
+    groups.forEach(function (t) {
+      wrap.appendChild(h('h3', { class: 'grp' }, t.title + (exam ? ', ' + t.steps.filter(solvedStep).length + ' of ' + t.steps.length + ' done' : '')));
+      t.steps.forEach(function (s, k) {
+        var x = stepState(s);
+        wrap.appendChild(h('button', { class: 'tq has-mg', onclick: function () { stepPage(s); } },
+          h('span', { class: 'mg num' }, exam ? k + 1 : list.indexOf(s) + 1),
+          h('span', { class: 'tq-t' }, h('b', {}, s.title + '. '), exam ? KIND[s.kind][1] + ' marks' : KIND[s.kind][0]),
+          h('span', { class: 'tq-s' }, x && x.ok ? tick() : x ? h('span', { class: 'faded' }, 'tried') : s === next ? h('span', { class: 'faded' }, 'next') : null)));
       });
     });
     show(
       top('', homeBtn()),
       h('main', { class: 'sheet' },
-        h('div', { class: 'res-h' }, h('h1', {}, 'Coding, step by step'), done ? marks(done + '/' + STEPS.length, 'big') : null),
-        h('p', { class: 'lead' }, 'Every topic starts with code you only have to complete and climbs, one small step at a time, to programs like those in your paper.'),
-        h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: function () { stepPage(next); } }, done ? 'Continue with step ' + (next + 1) : 'Start with step 1')),
+        h('div', { class: 'res-h' }, h('h1', {}, title), done ? marks(done + '/' + list.length, 'big') : null),
+        h('p', { class: 'lead' }, lead),
+        h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: function () { stepPage(next); } }, (done ? 'Continue with ' : 'Start with ') + word + ' ' + (list.indexOf(next) + 1))),
         wrap));
   }
 
@@ -586,7 +605,7 @@
       t.steps.forEach(function (s) {
         if (!s.learn) return;
         wrap.appendChild(h('div', { class: 'learn' },
-          h('div', { class: 'learn-h' }, h('b', {}, s.title.replace(/^Fix the bug: /, '')), h('button', { class: 'btn link', onclick: function () { stepPage(STEPS.indexOf(s)); } }, 'Practise')),
+          h('div', { class: 'learn-h' }, h('b', {}, s.title.replace(/^Fix the bug: /, '')), h('button', { class: 'btn link', onclick: function () { stepPage(s); } }, 'Practise')),
           h('p', {}, s.learn.t), codePre(s.learn.c)));
       });
     });
@@ -594,10 +613,11 @@
   }
 
   // One step. In a mock paper (inMock) the editor starts empty-handed: no lesson, hint or solution.
-  function stepPage(i, inMock) {
-    onKey = null; atHome = false; goBack = inMock ? mockCoding : stepList;
+  function stepPage(s, inMock) {
+    var list = EXAM.indexOf(s) >= 0 ? EXAM : STEPS, exam = list === EXAM, i = list.indexOf(s);
+    onKey = null; atHome = false; goBack = inMock ? mockCoding : exam ? examList : stepList;
     if (!inMock) mock = null;
-    var s = STEPS[i], dkey = 'java-draft-' + USER + '-' + s.n, N = s.inputs.length, mk = KIND[s.kind][1], draft = null;
+    var dkey = 'java-draft-' + USER + '-' + s.n, N = s.inputs.length, mk = KIND[s.kind][1], draft = null;
     if (inMock) draft = mock.code[s.n]; else try { draft = localStorage.getItem(dkey); } catch (e) {}
     var ed = editor({ value: draft != null ? draft : s.start, oninput: function (v) { if (inMock) mock.code[s.n] = v; else try { localStorage.setItem(dkey, v); } catch (e) {} } });
     var status = h('p', { class: 'status', role: 'status' }), grid = h('div', { class: 'tgrid' + (N === 6 ? '' : ' few') }), detail = h('div', {}), extra = h('div', {}), nextBox = h('div', {});
@@ -620,7 +640,7 @@
       nextBox.innerHTML = '';
       if (!isDone()) return;
       var b = inMock ? h('button', { class: 'btn primary', onclick: mockCoding }, 'Back to the paper')
-        : i < STEPS.length - 1 ? h('button', { class: 'btn primary', onclick: function () { stepPage(i + 1); } }, 'Next step') : null;
+        : i < list.length - 1 ? h('button', { class: 'btn primary', onclick: function () { stepPage(list[i + 1]); } }, exam ? 'Next question' : 'Next step') : null;
       if (b) nextBox.appendChild(h('div', { class: 'acts', style: 'margin-top:12px' }, b));
     }
     function drawDetail(mine, err) {   // the shown test case, and the user's output once there is one
@@ -681,15 +701,15 @@
 
     show(
       top('w-lab',
-        inMock ? mockClock() : h('span', { class: 'faded', style: 'font-size:14px;margin-right:4px' }, 'Step ' + (i + 1) + ' of ' + STEPS.length),
-        !inMock && i > 0 ? h('button', { class: 'btn small', onclick: function () { stepPage(i - 1); } }, 'Previous') : null,
-        !inMock && i < STEPS.length - 1 ? h('button', { class: 'btn small', onclick: function () { stepPage(i + 1); } }, 'Next') : null,
-        h('button', { class: 'btn small', onclick: goBack }, inMock ? 'Back to the paper' : 'All steps')),
+        inMock ? mockClock() : h('span', { class: 'faded', style: 'font-size:14px;margin-right:4px' }, (exam ? 'Question ' : 'Step ') + (i + 1) + ' of ' + list.length),
+        !inMock && i > 0 ? h('button', { class: 'btn small', onclick: function () { stepPage(list[i - 1]); } }, 'Previous') : null,
+        !inMock && i < list.length - 1 ? h('button', { class: 'btn small', onclick: function () { stepPage(list[i + 1]); } }, 'Next') : null,
+        h('button', { class: 'btn small', onclick: goBack }, inMock ? 'Back to the paper' : exam ? 'All questions' : 'All steps')),
       h('div', { class: 'labbg' }, h('main', { class: 'lab' },
         h('section', { class: 'pane qpane' },
           h('div', { class: 'faded', style: 'font-size:14px' }, KIND[s.kind][0] + (inMock ? '' : ', ' + KIND[s.kind][2])),
           h('h1', { class: 'tp-h' }, s.title),
-          h('div', { class: 'tags' }, tag(s.topic.title)),
+          h('div', { class: 'tags' }, tag(s.topic.title), exam ? tag('TestPad no. ' + s.n.slice(1)) : null),
           // the lesson comes before the task: what is new in this step, and its pattern
           s.learn && !inMock ? h('div', { class: 'learn' }, h('b', {}, 'New in this step'), h('p', {}, s.learn.t), codePre(s.learn.c)) : null,
           s.learn && !inMock ? h('h3', { style: 'margin-top:16px' }, 'Your task') : null,

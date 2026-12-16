@@ -1,4 +1,4 @@
-// Built by tools/build.js. Do not edit by hand; the source is tools/steps-1.js and steps-2.js.
+// Built by tools/build.js. Do not edit by hand; the source is tools/steps-1.js to steps-3.js.
 window.STAGES = [
  {
   "id": "lists",
@@ -175,40 +175,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "A5",
-  "stage": "lists",
-  "kind": "gap",
-  "title": "LinkedList: work at both ends",
-  "q": "A line of people. \"N name\" joins at the end, \"V name\" is a VIP and joins at the front, \"S\" serves the person at the front and prints the name. At the end print who is still waiting.",
-  "io": [
-   "q, then q commands",
-   "each served name, then the remaining list"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt();\n    LinkedList<String> line = new LinkedList<>();\n    while (q-- > 0) {\n      String cmd = sc.next();\n      if (cmd.equals(\"N\")) line.____(sc.next());\n      else if (cmd.equals(\"V\")) line.____(sc.next());\n      else System.out.println(line.____());\n    }\n    System.out.println(line);\n  }\n}",
-  "hint": "addLast, addFirst, removeFirst.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt();\n    LinkedList<String> line = new LinkedList<>();\n    while (q-- > 0) {\n      String cmd = sc.next();\n      if (cmd.equals(\"N\")) line.addLast(sc.next());\n      else if (cmd.equals(\"V\")) line.addFirst(sc.next());\n      else System.out.println(line.removeFirst());\n    }\n    System.out.println(line);\n  }\n}",
-  "inputs": [
-   "5\nN Asha\nN Ravi\nV Meera\nS\nS",
-   "3\nN a\nN b\nN c",
-   "4\nV a\nV b\nV c\nS",
-   "2\nN x\nS",
-   "6\nN a\nV b\nS\nN c\nS\nS",
-   "5\nV p\nN q\nV r\nN s\nS"
-  ],
-  "learn": {
-   "t": "A LinkedList is quick at both ends. Use it when you keep adding or removing at the front; use an ArrayList when you mostly read by position.",
-   "c": "LinkedList<String> line = new LinkedList<>();\nline.addLast(\"a\");\nline.addFirst(\"b\");\nline.removeFirst();   // \"b\""
-  },
-  "expected": [
-   "Meera\nAsha\n[Ravi]",
-   "[a, b, c]",
-   "c\n[b, a]",
-   "x\n[]",
-   "b\na\nc\n[]",
-   "r\n[p, q, s]"
-  ]
- },
- {
   "n": "A6",
   "stage": "lists",
   "kind": "fix",
@@ -274,70 +240,6 @@ window.STEPS = [
    "[5, 6, 7, 8, 9]",
    "[-4]",
    "[3, 100]"
-  ]
- },
- {
-  "n": "A8",
-  "stage": "lists",
-  "kind": "exam5",
-  "title": "Lab entry register",
-  "q": "Students walk in and out of a lab. \"IN name\" puts the student inside, unless the student is already inside: then print \"name already inside\". \"OUT name\" takes the student out, or prints \"name not found\". \"SHOW\" prints everyone inside in the order they came in, or \"Empty\". Choose the collection that makes this easy.",
-  "io": [
-   "q, then q commands",
-   "the messages described above; SHOW prints the collection with println"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "Each name once, in order of arrival: LinkedHashSet. add() and remove() both return false when nothing changed.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt();\n    Set<String> inside = new LinkedHashSet<>();\n    while (q-- > 0) {\n      String cmd = sc.next();\n      if (cmd.equals(\"SHOW\")) {\n        if (inside.isEmpty()) System.out.println(\"Empty\");\n        else System.out.println(inside);\n      } else {\n        String name = sc.next();\n        if (cmd.equals(\"IN\")) {\n          if (!inside.add(name)) System.out.println(name + \" already inside\");\n        } else {\n          if (!inside.remove(name)) System.out.println(name + \" not found\");\n        }\n      }\n    }\n  }\n}",
-  "inputs": [
-   "6\nIN Asha\nIN Ravi\nIN Asha\nOUT Meera\nSHOW\nOUT Asha",
-   "1\nSHOW",
-   "5\nIN z\nIN a\nIN m\nOUT z\nSHOW",
-   "6\nIN a\nIN b\nOUT a\nIN a\nSHOW\nOUT b",
-   "4\nIN x\nOUT x\nOUT x\nSHOW",
-   "7\nIN d\nIN c\nIN b\nIN a\nSHOW\nOUT c\nSHOW"
-  ],
-  "expected": [
-   "Asha already inside\nMeera not found\n[Asha, Ravi]",
-   "Empty",
-   "[a, m]",
-   "[b, a]",
-   "x not found\nEmpty",
-   "[d, c, b, a]\n[d, b, a]"
-  ]
- },
- {
-  "n": "A9",
-  "stage": "lists",
-  "kind": "exam5",
-  "title": "Seat booking with a TreeSet",
-  "q": "A bus has seats 1 to n, all free. \"BOOK k\" books seat k; if k is taken, book the next free seat after it. Print \"Seat x\". If there is no free seat from k onwards, print \"No seat\". \"CANCEL k\" makes seat k free again. At the end print the free seats.",
-  "io": [
-   "n and q, then q commands",
-   "one line per BOOK, then the free seats as a set"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "Keep the FREE seats in a TreeSet. ceiling(k) is the seat to book. Store it in an Integer, because it can be null.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), q = sc.nextInt();\n    TreeSet<Integer> free = new TreeSet<>();\n    for (int i = 1; i <= n; i++) free.add(i);\n    while (q-- > 0) {\n      String cmd = sc.next();\n      int k = sc.nextInt();\n      if (cmd.equals(\"BOOK\")) {\n        Integer seat = free.ceiling(k);\n        if (seat == null) System.out.println(\"No seat\");\n        else {\n          free.remove(seat);\n          System.out.println(\"Seat \" + seat);\n        }\n      } else {\n        free.add(k);\n      }\n    }\n    System.out.println(free);\n  }\n}",
-  "inputs": [
-   "5 4\nBOOK 2\nBOOK 2\nBOOK 5\nBOOK 4",
-   "1 3\nBOOK 1\nBOOK 1\nCANCEL 1",
-   "4 5\nBOOK 1\nBOOK 1\nBOOK 1\nBOOK 1\nBOOK 1",
-   "6 5\nBOOK 6\nBOOK 6\nCANCEL 6\nBOOK 3\nBOOK 5",
-   "3 1\nBOOK 2",
-   "8 6\nBOOK 4\nBOOK 4\nBOOK 4\nCANCEL 5\nBOOK 4\nBOOK 8"
-  ],
-  "learn": {
-   "t": "A TreeSet can search near a value. ceiling(x) gives the smallest item that is x or larger, floor(x) the largest item that is x or smaller. Both give null if there is none. first() and last() give the ends.",
-   "c": "TreeSet<Integer> t = new TreeSet<>(List.of(2, 5, 9));\nt.ceiling(5);   // 5\nt.ceiling(6);   // 9\nt.ceiling(10);  // null\nt.floor(4);     // 2"
-  },
-  "expected": [
-   "Seat 2\nSeat 3\nSeat 5\nSeat 4\n[1]",
-   "Seat 1\nNo seat\n[1]",
-   "Seat 1\nSeat 2\nSeat 3\nSeat 4\nNo seat\n[]",
-   "Seat 6\nNo seat\nSeat 3\nSeat 5\n[1, 2, 4, 6]",
-   "Seat 2\n[1, 3]",
-   "Seat 4\nSeat 5\nSeat 6\nSeat 5\nSeat 8\n[1, 2, 3, 7]"
   ]
  },
  {
@@ -613,40 +515,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "B9",
-  "stage": "maps",
-  "kind": "gap",
-  "title": "ListIterator: change items and walk back",
-  "q": "Make every word in the list upper case with a ListIterator. Then, with the same iterator, print the words from last to first.",
-  "io": [
-   "n, then n words",
-   "the words in capitals, last one first, one per line"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    List<String> words = new ArrayList<>();\n    for (int i = 0; i < n; i++) words.add(sc.next());\n\n    ListIterator<String> it = words.____;\n    while (it.hasNext()) {\n      String w = it.next();\n      it.____;\n    }\n    while (it.____) {\n      System.out.println(it.____);\n    }\n  }\n}",
-  "hint": "set(...) replaces. Then use hasPrevious() and previous().",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    List<String> words = new ArrayList<>();\n    for (int i = 0; i < n; i++) words.add(sc.next());\n\n    ListIterator<String> it = words.listIterator();\n    while (it.hasNext()) {\n      String w = it.next();\n      it.set(w.toUpperCase());\n    }\n    while (it.hasPrevious()) {\n      System.out.println(it.previous());\n    }\n  }\n}",
-  "inputs": [
-   "3\nred green blue",
-   "1\na",
-   "2\nJava rocks",
-   "4\na b c d",
-   "3\nX Y Z",
-   "5\none two three four five"
-  ],
-  "learn": {
-   "t": "A ListIterator works only on lists and can do more than an Iterator: set() replaces the item just read, and hasPrevious() and previous() walk backwards.",
-   "c": "ListIterator<String> it = list.listIterator();\nit.set(\"new\");      // replaces the item from next()\nwhile (it.hasPrevious()) it.previous();"
-  },
-  "expected": [
-   "BLUE\nGREEN\nRED",
-   "A",
-   "ROCKS\nJAVA",
-   "D\nC\nB\nA",
-   "Z\nY\nX",
-   "FIVE\nFOUR\nTHREE\nTWO\nONE"
-  ]
- },
- {
   "n": "B10",
   "stage": "maps",
   "kind": "method",
@@ -674,134 +542,6 @@ window.STEPS = [
    "5",
    "-2",
    "10"
-  ]
- },
- {
-  "n": "B11",
-  "stage": "maps",
-  "kind": "exam5",
-  "title": "Group students by department",
-  "q": "Read students with their departments. Print each department in alphabetical order with its students in the order they were entered.",
-  "io": [
-   "n, then n lines \"name department\"",
-   "one line per department: \"CSE: [Asha, Ravi] 2\" (the list, then how many)"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "TreeMap<String, List<String>>. If the department is new, put an empty ArrayList first. Then get(dept).add(name).",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Map<String, List<String>> groups = new TreeMap<>();\n    for (int i = 0; i < n; i++) {\n      String name = sc.next(), dept = sc.next();\n      if (!groups.containsKey(dept)) groups.put(dept, new ArrayList<>());\n      groups.get(dept).add(name);\n    }\n    for (Map.Entry<String, List<String>> e : groups.entrySet()) {\n      System.out.println(e.getKey() + \": \" + e.getValue() + \" \" + e.getValue().size());\n    }\n  }\n}",
-  "inputs": [
-   "4\nAsha CSE\nRavi ECE\nMeera CSE\nZoya BBA",
-   "1\na X",
-   "3\nc Z\nb Z\na Z",
-   "5\np D\nq C\nr B\ns A\nt D",
-   "2\nx CSE\nx CSE",
-   "6\na M\nb N\nc M\nd N\ne O\nf M"
-  ],
-  "learn": {
-   "t": "A value in a map can be a whole list. The first time a key appears you must create its list; computeIfAbsent does that in one step.",
-   "c": "Map<String, List<String>> m = new TreeMap<>();\nif (!m.containsKey(k)) m.put(k, new ArrayList<>());\nm.get(k).add(v);\n// or, shorter:\nm.computeIfAbsent(k, x -> new ArrayList<>()).add(v);"
-  },
-  "expected": [
-   "BBA: [Zoya] 1\nCSE: [Asha, Meera] 2\nECE: [Ravi] 1",
-   "X: [a] 1",
-   "Z: [c, b, a] 3",
-   "A: [s] 1\nB: [r] 1\nC: [q] 1\nD: [p, t] 2",
-   "CSE: [x, x] 2",
-   "M: [a, c, f] 3\nN: [b, d] 2\nO: [e] 1"
-  ]
- },
- {
-  "n": "B12",
-  "stage": "maps",
-  "kind": "exam5",
-  "title": "Hospital queue by urgency",
-  "q": "\"ARRIVE name level\" adds a patient, level 1 is the most urgent. \"TREAT\" calls the most urgent patient; patients with the same level are called in the order they arrived. Print \"Treating name\", or \"No patients\".",
-  "io": [
-   "q, then q commands",
-   "one line per TREAT"
-  ],
-  "start": "import java.util.*;\n\nclass Patient implements Comparable<Patient> {\n  String name;\n  int level, number;\n\n  Patient(String name, int level, int number) {\n    this.name = name;\n    this.level = level;\n    this.number = number;\n  }\n\n  public int compareTo(Patient o) {\n    // write your code here\n    return 0;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "Give each patient an arrival number. Compare the level first; if the levels are equal, compare the arrival number.",
-  "sol": "import java.util.*;\n\nclass Patient implements Comparable<Patient> {\n  String name;\n  int level, number;\n\n  Patient(String name, int level, int number) {\n    this.name = name;\n    this.level = level;\n    this.number = number;\n  }\n\n  public int compareTo(Patient o) {\n    if (level != o.level) return Integer.compare(level, o.level);\n    return Integer.compare(number, o.number);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt(), number = 0;\n    PriorityQueue<Patient> queue = new PriorityQueue<>();\n    while (q-- > 0) {\n      if (sc.next().equals(\"ARRIVE\")) {\n        queue.add(new Patient(sc.next(), sc.nextInt(), number++));\n      } else {\n        Patient p = queue.poll();\n        System.out.println(p == null ? \"No patients\" : \"Treating \" + p.name);\n      }\n    }\n  }\n}",
-  "inputs": [
-   "6\nARRIVE Asha 3\nARRIVE Ravi 1\nARRIVE Meera 3\nTREAT\nTREAT\nTREAT",
-   "1\nTREAT",
-   "7\nARRIVE a 2\nARRIVE b 2\nARRIVE c 2\nTREAT\nTREAT\nTREAT\nTREAT",
-   "5\nARRIVE x 5\nTREAT\nARRIVE y 4\nARRIVE z 1\nTREAT",
-   "8\nARRIVE d 1\nARRIVE c 1\nARRIVE b 1\nARRIVE a 1\nTREAT\nTREAT\nTREAT\nTREAT",
-   "7\nARRIVE p 9\nARRIVE q 10\nARRIVE r 2\nTREAT\nTREAT\nTREAT\nTREAT"
-  ],
-  "learn": {
-   "t": "A PriorityQueue of your own objects needs to know who comes first. Let the class implement Comparable: compareTo returns a negative number if this object comes before the other.",
-   "c": "class Job implements Comparable<Job> {\n  int level;\n  public int compareTo(Job o) {\n    return Integer.compare(level, o.level);\n  }\n}"
-  },
-  "expected": [
-   "Treating Ravi\nTreating Asha\nTreating Meera",
-   "No patients",
-   "Treating a\nTreating b\nTreating c\nNo patients",
-   "Treating x\nTreating z",
-   "Treating d\nTreating c\nTreating b\nTreating a",
-   "Treating r\nTreating p\nTreating q\nNo patients"
-  ]
- },
- {
-  "n": "B13",
-  "stage": "maps",
-  "kind": "exam5",
-  "title": "Browser: back and forward",
-  "q": "\"VISIT page\" opens a page and forgets the forward history. \"BACK\" goes one page back, \"FORWARD\" one page forward; if that is not possible, stay. After every command print the current page. The browser starts on \"home\".",
-  "io": [
-   "q, then q commands",
-   "the current page after each command"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "Two stacks (Deque): back and forward. VISIT: push the current page on back, clear forward. BACK: push the current page on forward, pop from back.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt();\n    Deque<String> back = new ArrayDeque<>(), forward = new ArrayDeque<>();\n    String page = \"home\";\n    while (q-- > 0) {\n      String cmd = sc.next();\n      if (cmd.equals(\"VISIT\")) {\n        back.push(page);\n        page = sc.next();\n        forward.clear();\n      } else if (cmd.equals(\"BACK\")) {\n        if (!back.isEmpty()) {\n          forward.push(page);\n          page = back.pop();\n        }\n      } else {\n        if (!forward.isEmpty()) {\n          back.push(page);\n          page = forward.pop();\n        }\n      }\n      System.out.println(page);\n    }\n  }\n}",
-  "inputs": [
-   "5\nVISIT a.com\nVISIT b.com\nBACK\nBACK\nFORWARD",
-   "2\nBACK\nFORWARD",
-   "5\nVISIT a\nBACK\nVISIT b\nFORWARD\nBACK",
-   "6\nVISIT a\nVISIT b\nVISIT c\nBACK\nBACK\nBACK",
-   "7\nVISIT a\nVISIT b\nBACK\nBACK\nFORWARD\nFORWARD\nFORWARD",
-   "4\nVISIT x\nVISIT x\nBACK\nBACK"
-  ],
-  "expected": [
-   "a.com\nb.com\na.com\nhome\na.com",
-   "home\nhome",
-   "a\nhome\nb\nb\nhome",
-   "a\nb\nc\nb\na\nhome",
-   "a\nb\na\nhome\na\nb\nb",
-   "x\nx\nx\nhome"
-  ]
- },
- {
-  "n": "B14",
-  "stage": "maps",
-  "kind": "exam10",
-  "title": "Shop stock manager",
-  "q": "Manage the stock of a shop. \"ADD item qty\" adds to the stock of the item (a new item starts at 0). \"SELL item qty\" reduces the stock: print \"Not found\" if the item does not exist, \"Only x left\" if there is too little, otherwise \"Sold\". An item whose stock becomes 0 is removed. \"STOCK\" prints \"item qty\" for every item in alphabetical order, or \"Empty\". \"LOW k\" prints the names of all items with fewer than k pieces, in alphabetical order, as a list.",
-  "io": [
-   "q, then q commands",
-   "the messages described above"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "One TreeMap<String, Integer> is enough. For LOW, collect the matching keys in an ArrayList and print it.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt();\n    Map<String, Integer> stock = new TreeMap<>();\n    while (q-- > 0) {\n      String cmd = sc.next();\n      if (cmd.equals(\"ADD\")) {\n        String item = sc.next();\n        stock.put(item, stock.getOrDefault(item, 0) + sc.nextInt());\n      } else if (cmd.equals(\"SELL\")) {\n        String item = sc.next();\n        int qty = sc.nextInt();\n        if (!stock.containsKey(item)) System.out.println(\"Not found\");\n        else if (stock.get(item) < qty) System.out.println(\"Only \" + stock.get(item) + \" left\");\n        else {\n          int left = stock.get(item) - qty;\n          if (left == 0) stock.remove(item);\n          else stock.put(item, left);\n          System.out.println(\"Sold\");\n        }\n      } else if (cmd.equals(\"STOCK\")) {\n        if (stock.isEmpty()) System.out.println(\"Empty\");\n        for (Map.Entry<String, Integer> e : stock.entrySet()) {\n          System.out.println(e.getKey() + \" \" + e.getValue());\n        }\n      } else {\n        int k = sc.nextInt();\n        List<String> low = new ArrayList<>();\n        for (Map.Entry<String, Integer> e : stock.entrySet()) {\n          if (e.getValue() < k) low.add(e.getKey());\n        }\n        System.out.println(low);\n      }\n    }\n  }\n}",
-  "inputs": [
-   "7\nADD pen 10\nADD book 3\nSELL pen 4\nSELL book 5\nSELL cup 1\nSTOCK\nLOW 5",
-   "1\nSTOCK",
-   "5\nADD a 2\nSELL a 2\nSTOCK\nSELL a 1\nLOW 9",
-   "6\nADD z 1\nADD y 2\nADD x 3\nLOW 3\nADD z 5\nLOW 3",
-   "5\nADD k 5\nADD k 5\nSELL k 10\nADD k 1\nSTOCK",
-   "6\nADD m 4\nSELL m 5\nSELL m 3\nSTOCK\nSELL m 2\nLOW 1"
-  ],
-  "expected": [
-   "Sold\nOnly 3 left\nNot found\nbook 3\npen 6\n[book]",
-   "Empty",
-   "Sold\nEmpty\nNot found\n[]",
-   "[y, z]\n[y]",
-   "Sold\nk 1",
-   "Only 4 left\nSold\nm 1\nOnly 1 left\n[]"
   ]
  },
  {
@@ -941,40 +681,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "C5",
-  "stage": "sort",
-  "kind": "fix",
-  "title": "Fix the bug: the missing employee",
-  "q": "The program counts the different employees, but two employees with the same salary are counted once. An employee is the same only if the id is the same. Fix the comparison so that the set is still sorted by salary.",
-  "io": [
-   "n, then n lines \"id salary\"",
-   "the number of employees, then the ids in order of salary (equal salaries: smaller id first)"
-  ],
-  "start": "import java.util.*;\n\nclass Employee implements Comparable<Employee> {\n  int id, salary;\n\n  Employee(int id, int salary) {\n    this.id = id;\n    this.salary = salary;\n  }\n\n  public int compareTo(Employee o) {\n    return Integer.compare(salary, o.salary);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Set<Employee> set = new TreeSet<>();\n    for (int i = 0; i < n; i++) set.add(new Employee(sc.nextInt(), sc.nextInt()));\n    System.out.println(set.size());\n    for (Employee e : set) System.out.println(e.id);\n  }\n}",
-  "hint": "If the salaries are equal, go on and compare the ids.",
-  "sol": "import java.util.*;\n\nclass Employee implements Comparable<Employee> {\n  int id, salary;\n\n  Employee(int id, int salary) {\n    this.id = id;\n    this.salary = salary;\n  }\n\n  public int compareTo(Employee o) {\n    if (salary != o.salary) return Integer.compare(salary, o.salary);\n    return Integer.compare(id, o.id);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Set<Employee> set = new TreeSet<>();\n    for (int i = 0; i < n; i++) set.add(new Employee(sc.nextInt(), sc.nextInt()));\n    System.out.println(set.size());\n    for (Employee e : set) System.out.println(e.id);\n  }\n}",
-  "inputs": [
-   "4\n1 500\n2 300\n3 500\n4 300",
-   "2\n1 100\n1 100",
-   "3\n3 10\n2 10\n1 10",
-   "1\n9 9",
-   "3\n1 30\n2 20\n3 10",
-   "5\n5 1\n4 1\n5 1\n3 2\n2 2"
-  ],
-  "learn": {
-   "t": "A TreeSet decides with compareTo whether two objects are the same: a result of 0 means \"already there\", and the object is thrown away. So compareTo may return 0 only for objects that really are the same.",
-   "c": "public int compareTo(Item o) {\n  if (price != o.price) return Integer.compare(price, o.price);\n  return Integer.compare(id, o.id);   // 0 only for the same id\n}"
-  },
-  "expected": [
-   "4\n2\n4\n1\n3",
-   "1\n1",
-   "3\n1\n2\n3",
-   "1\n9",
-   "3\n3\n2\n1",
-   "4\n4\n5\n2\n3"
-  ]
- },
- {
   "n": "C6",
   "stage": "sort",
   "kind": "gap",
@@ -1009,40 +715,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "C7",
-  "stage": "sort",
-  "kind": "gap",
-  "title": "Binary search needs a sorted list",
-  "q": "Read n numbers and q questions. For each question print the position of the number in the sorted list, or \"Not found\".",
-  "io": [
-   "n, then n different integers, then q, then q integers",
-   "a position (from 0) or Not found, one per line"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    List<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n\n    ____;\n    int q = sc.nextInt();\n    while (q-- > 0) {\n      int pos = Collections.____;\n      if (____) System.out.println(\"Not found\");\n      else System.out.println(pos);\n    }\n  }\n}",
-  "hint": "Sort first. A negative result means not found.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    List<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n\n    Collections.sort(list);\n    int q = sc.nextInt();\n    while (q-- > 0) {\n      int pos = Collections.binarySearch(list, sc.nextInt());\n      if (pos < 0) System.out.println(\"Not found\");\n      else System.out.println(pos);\n    }\n  }\n}",
-  "inputs": [
-   "5\n50 10 40 20 30\n3\n40 10 35",
-   "1\n5\n2\n5 6",
-   "4\n9 7 5 3\n4\n3 5 7 9",
-   "3\n-2 0 -1\n2\n-2 1",
-   "2\n1 2\n1\n0",
-   "6\n6 5 4 3 2 1\n3\n6 1 7"
-  ],
-  "learn": {
-   "t": "Collections.binarySearch finds an item very quickly, but only in a sorted list. It returns the position, or a negative number if the item is not there.",
-   "c": "Collections.sort(list);\nint i = Collections.binarySearch(list, 40);\n// i >= 0: found at i.  i < 0: not found"
-  },
-  "expected": [
-   "3\n0\nNot found",
-   "0\nNot found",
-   "0\n1\n2\n3",
-   "0\nNot found",
-   "Not found",
-   "5\n0\nNot found"
-  ]
- },
- {
   "n": "C8",
   "stage": "sort",
   "kind": "method",
@@ -1074,126 +746,6 @@ window.STEPS = [
    "a 2\nb 2\nc 2",
    "one 1",
    "b 3\nc 2\nd 2\na 1"
-  ]
- },
- {
-  "n": "C9",
-  "stage": "sort",
-  "kind": "exam5",
-  "title": "Rank list",
-  "q": "Read students with their marks in two subjects. Sort them by total (highest first); equal totals: the higher first subject comes first; still equal: by name. Print the rank list. Students with the same total share the rank of the first of them.",
-  "io": [
-   "n, then n lines \"name m1 m2\"",
-   "\"rank name total\" per student, for example 1, 2, 2, 4"
-  ],
-  "start": "import java.util.*;\n\nclass Student {\n  String name;\n  int m1, m2;\n\n  Student(String name, int m1, int m2) {\n    this.name = name;\n    this.m1 = m1;\n    this.m2 = m2;\n  }\n\n  int total() {\n    return m1 + m2;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "Sort with a Comparator with three comparisons. While printing, the rank is i + 1, unless the total equals the total before: then keep the old rank.",
-  "sol": "import java.util.*;\n\nclass Student {\n  String name;\n  int m1, m2;\n\n  Student(String name, int m1, int m2) {\n    this.name = name;\n    this.m1 = m1;\n    this.m2 = m2;\n  }\n\n  int total() {\n    return m1 + m2;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    List<Student> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(new Student(sc.next(), sc.nextInt(), sc.nextInt()));\n    Collections.sort(list, new Comparator<Student>() {\n      public int compare(Student a, Student b) {\n        if (a.total() != b.total()) return Integer.compare(b.total(), a.total());\n        if (a.m1 != b.m1) return Integer.compare(b.m1, a.m1);\n        return a.name.compareTo(b.name);\n      }\n    });\n    int rank = 0;\n    for (int i = 0; i < n; i++) {\n      Student s = list.get(i);\n      if (i == 0 || s.total() != list.get(i - 1).total()) rank = i + 1;\n      System.out.println(rank + \" \" + s.name + \" \" + s.total());\n    }\n  }\n}",
-  "inputs": [
-   "4\nAsha 40 45\nRavi 45 40\nMeera 50 48\nZoya 30 30",
-   "1\na 1 2",
-   "3\nc 10 10\nb 10 10\na 10 10",
-   "5\np 9 1\nq 1 9\nr 5 5\ns 0 0\nt 20 0",
-   "2\nx 0 50\ny 50 0",
-   "6\na 1 1\nb 2 2\nc 3 3\nd 3 3\ne 2 2\nf 1 1"
-  ],
-  "expected": [
-   "1 Meera 98\n2 Ravi 85\n2 Asha 85\n4 Zoya 60",
-   "1 a 3",
-   "1 a 20\n1 b 20\n1 c 20",
-   "1 t 20\n2 p 10\n2 r 10\n2 q 10\n5 s 0",
-   "1 y 50\n1 x 50",
-   "1 c 6\n1 d 6\n3 b 4\n3 e 4\n5 a 2\n5 f 2"
-  ]
- },
- {
-  "n": "C10",
-  "stage": "sort",
-  "kind": "exam5",
-  "title": "Highest paid per department",
-  "q": "Read employees. For each department (alphabetical order) print the employee with the highest salary. If two earn the same, the name that comes first in the alphabet wins.",
-  "io": [
-   "n, then n lines \"name department salary\"",
-   "\"department name salary\" per department"
-  ],
-  "start": "import java.util.*;\n\nclass Employee {\n  String name, dept;\n  int salary;\n\n  Employee(String name, String dept, int salary) {\n    this.name = name;\n    this.dept = dept;\n    this.salary = salary;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "A TreeMap<String, Employee> that holds the best employee so far per department. Replace it when the new one is better.",
-  "sol": "import java.util.*;\n\nclass Employee {\n  String name, dept;\n  int salary;\n\n  Employee(String name, String dept, int salary) {\n    this.name = name;\n    this.dept = dept;\n    this.salary = salary;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Map<String, Employee> best = new TreeMap<>();\n    for (int i = 0; i < n; i++) {\n      Employee e = new Employee(sc.next(), sc.next(), sc.nextInt());\n      Employee old = best.get(e.dept);\n      if (old == null || e.salary > old.salary || (e.salary == old.salary && e.name.compareTo(old.name) < 0)) {\n        best.put(e.dept, e);\n      }\n    }\n    for (Employee e : best.values()) System.out.println(e.dept + \" \" + e.name + \" \" + e.salary);\n  }\n}",
-  "inputs": [
-   "5\nAsha IT 500\nRavi HR 300\nMeera IT 700\nZoya HR 300\nOm Sales 100",
-   "1\na X 5",
-   "3\nc Z 9\nb Z 9\na Z 9",
-   "4\nd D 1\nc C 2\nb B 3\na A 4",
-   "4\np Q 10\nq Q 20\nr Q 30\ns Q 25",
-   "6\na M 1\nb N 2\nc M 3\nd N 1\ne M 2\nf N 2"
-  ],
-  "expected": [
-   "HR Ravi 300\nIT Meera 700\nSales Om 100",
-   "X a 5",
-   "Z a 9",
-   "A a 4\nB b 3\nC c 2\nD d 1",
-   "Q r 30",
-   "M c 3\nN b 2"
-  ]
- },
- {
-  "n": "C11",
-  "stage": "sort",
-  "kind": "exam10",
-  "title": "Student record manager",
-  "q": "This is lab exercise 1 of your handout. Keep student records and handle these commands. \"ADD roll name marks\": print \"Added\", or \"Duplicate roll\" if the roll number exists. \"SEARCH roll\": print \"roll name marks\" or \"Not found\". \"UPDATE roll marks\": print \"Updated\" or \"Not found\". \"DELETE roll\": print \"Deleted\" or \"Not found\". \"SORT\": print all records by marks, highest first (equal marks: smaller roll first), or \"No records\".",
-  "io": [
-   "q, then q commands",
-   "the messages described above"
-  ],
-  "start": "import java.util.*;\n\nclass Student {\n  int roll, marks;\n  String name;\n\n  Student(int roll, String name, int marks) {\n    this.roll = roll;\n    this.name = name;\n    this.marks = marks;\n  }\n\n  public String toString() {\n    return roll + \" \" + name + \" \" + marks;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "A HashMap<Integer, Student> gives you search, update and delete by roll number at once. For SORT copy map.values() into an ArrayList and sort it with a Comparator.",
-  "sol": "import java.util.*;\n\nclass Student {\n  int roll, marks;\n  String name;\n\n  Student(int roll, String name, int marks) {\n    this.roll = roll;\n    this.name = name;\n    this.marks = marks;\n  }\n\n  public String toString() {\n    return roll + \" \" + name + \" \" + marks;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int q = sc.nextInt();\n    Map<Integer, Student> byRoll = new HashMap<>();\n    while (q-- > 0) {\n      String cmd = sc.next();\n      if (cmd.equals(\"SORT\")) {\n        List<Student> list = new ArrayList<>(byRoll.values());\n        Collections.sort(list, new Comparator<Student>() {\n          public int compare(Student a, Student b) {\n            if (a.marks != b.marks) return Integer.compare(b.marks, a.marks);\n            return Integer.compare(a.roll, b.roll);\n          }\n        });\n        if (list.isEmpty()) System.out.println(\"No records\");\n        for (Student s : list) System.out.println(s);\n        continue;\n      }\n      int roll = sc.nextInt();\n      Student s = byRoll.get(roll);\n      if (cmd.equals(\"ADD\")) {\n        String name = sc.next();\n        int marks = sc.nextInt();\n        if (s != null) System.out.println(\"Duplicate roll\");\n        else {\n          byRoll.put(roll, new Student(roll, name, marks));\n          System.out.println(\"Added\");\n        }\n      } else if (cmd.equals(\"SEARCH\")) {\n        System.out.println(s == null ? \"Not found\" : s);\n      } else if (cmd.equals(\"UPDATE\")) {\n        int marks = sc.nextInt();\n        if (s == null) System.out.println(\"Not found\");\n        else {\n          s.marks = marks;\n          System.out.println(\"Updated\");\n        }\n      } else {\n        System.out.println(byRoll.remove(roll) == null ? \"Not found\" : \"Deleted\");\n      }\n    }\n  }\n}",
-  "inputs": [
-   "9\nADD 1 Asha 80\nADD 2 Ravi 95\nADD 1 Meera 70\nSEARCH 2\nUPDATE 1 97\nSORT\nDELETE 2\nSEARCH 2\nSORT",
-   "2\nSORT\nDELETE 5",
-   "5\nADD 3 c 50\nADD 2 b 50\nADD 1 a 50\nSORT\nUPDATE 9 1",
-   "6\nADD 7 x 10\nDELETE 7\nADD 7 y 20\nSEARCH 7\nDELETE 7\nSORT",
-   "4\nSEARCH 1\nUPDATE 1 5\nADD 1 p 0\nSORT",
-   "7\nADD 10 a 1\nADD 20 b 2\nADD 30 c 3\nUPDATE 10 4\nSORT\nDELETE 20\nSORT"
-  ],
-  "expected": [
-   "Added\nAdded\nDuplicate roll\n2 Ravi 95\nUpdated\n1 Asha 97\n2 Ravi 95\nDeleted\nNot found\n1 Asha 97",
-   "No records\nNot found",
-   "Added\nAdded\nAdded\n1 a 50\n2 b 50\n3 c 50\nNot found",
-   "Added\nDeleted\nAdded\n7 y 20\nDeleted\nNo records",
-   "Not found\nNot found\nAdded\n1 p 0",
-   "Added\nAdded\nAdded\nUpdated\n10 a 4\n30 c 3\n20 b 2\nDeleted\n10 a 4\n30 c 3"
-  ]
- },
- {
-  "n": "C12",
-  "stage": "sort",
-  "kind": "exam10",
-  "title": "Sales report",
-  "q": "Read the sales of a shop: product, category, quantity and price per piece. A product can be sold several times. Print: for each category in alphabetical order \"category total\" (money earned); then the line \"Top products\"; then the 3 products that earned the most as \"product total\", highest first, equal totals by name. If there are fewer than 3 products, print all.",
-  "io": [
-   "n, then n lines \"product category quantity price\"",
-   "the report described above"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    // write your code here\n  }\n}",
-  "hint": "Two maps: category to total (TreeMap) and product to total (HashMap). Copy the entries of the second into a list and sort it. Loop up to Math.min(3, list.size()).",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Map<String, Integer> byCategory = new TreeMap<>(), byProduct = new HashMap<>();\n    for (int i = 0; i < n; i++) {\n      String product = sc.next(), category = sc.next();\n      int money = sc.nextInt() * sc.nextInt();\n      byCategory.put(category, byCategory.getOrDefault(category, 0) + money);\n      byProduct.put(product, byProduct.getOrDefault(product, 0) + money);\n    }\n    for (Map.Entry<String, Integer> e : byCategory.entrySet()) System.out.println(e.getKey() + \" \" + e.getValue());\n    List<Map.Entry<String, Integer>> list = new ArrayList<>(byProduct.entrySet());\n    Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {\n      public int compare(Map.Entry<String, Integer> a, Map.Entry<String, Integer> b) {\n        int c = Integer.compare(b.getValue(), a.getValue());\n        return c != 0 ? c : a.getKey().compareTo(b.getKey());\n      }\n    });\n    System.out.println(\"Top products\");\n    for (int i = 0; i < Math.min(3, list.size()); i++) {\n      System.out.println(list.get(i).getKey() + \" \" + list.get(i).getValue());\n    }\n  }\n}",
-  "inputs": [
-   "5\npen stationery 10 5\nbag travel 1 900\nbook stationery 4 50\npen stationery 20 5\ncup kitchen 3 100",
-   "1\na X 2 3",
-   "4\nd P 1 10\nc P 1 10\nb P 1 10\na P 1 10",
-   "2\nx M 0 5\ny N 1 1",
-   "6\na A 1 1\nb B 2 2\nc C 3 3\nd D 4 4\ne E 5 5\nf F 6 6",
-   "5\np K 1 100\nq K 2 60\np K 1 30\nr L 5 25\ns L 1 1"
-  ],
-  "expected": [
-   "kitchen 300\nstationery 350\ntravel 900\nTop products\nbag 900\ncup 300\nbook 200",
-   "X 6\nTop products\na 6",
-   "P 40\nTop products\na 10\nb 10\nc 10",
-   "M 0\nN 1\nTop products\ny 1\nx 0",
-   "A 1\nB 4\nC 9\nD 16\nE 25\nF 36\nTop products\nf 36\ne 25\nd 16",
-   "K 250\nL 126\nTop products\np 130\nr 125\nq 120"
   ]
  },
  {
@@ -1265,46 +817,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "D3",
-  "stage": "threads",
-  "kind": "fix",
-  "title": "Fix the bug: run() or start()?",
-  "q": "The output should say that the work was done by the thread \"worker\", but it says \"main\". Fix it.",
-  "io": [
-   "two integers",
-   "\"Sum: s\", then \"Done by worker\""
-  ],
-  "start": "import java.util.*;\n\nclass Adder implements Runnable {\n  int a, b;\n\n  Adder(int a, int b) {\n    this.a = a;\n    this.b = b;\n  }\n\n  public void run() {\n    System.out.println(\"Sum: \" + (a + b));\n    System.out.println(\"Done by \" + Thread.currentThread().getName());\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    Thread t = new Thread(new Adder(sc.nextInt(), sc.nextInt()), \"worker\");\n    t.run();\n    t.join();\n  }\n}",
-  "hint": "One word in main is wrong.",
-  "sol": "import java.util.*;\n\nclass Adder implements Runnable {\n  int a, b;\n\n  Adder(int a, int b) {\n    this.a = a;\n    this.b = b;\n  }\n\n  public void run() {\n    System.out.println(\"Sum: \" + (a + b));\n    System.out.println(\"Done by \" + Thread.currentThread().getName());\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    Thread t = new Thread(new Adder(sc.nextInt(), sc.nextInt()), \"worker\");\n    t.start();\n    t.join();\n  }\n}",
-  "inputs": [
-   "2 3",
-   "0 0",
-   "-5 5",
-   "100 250",
-   "7 -9",
-   "1 1"
-  ],
-  "learn": {
-   "t": "Calling run() yourself is an ordinary method call: no new thread is made and the current thread does the work. Only start() creates the new thread, which then calls run().",
-   "c": "t.run();     // runs in main, no new thread\nt.start();   // runs in the new thread"
-  },
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ]
-  ],
-  "expected": [
-   "Sum: 5\nDone by worker",
-   "Sum: 0\nDone by worker",
-   "Sum: 0\nDone by worker",
-   "Sum: 350\nDone by worker",
-   "Sum: -2\nDone by worker",
-   "Sum: 2\nDone by worker"
-  ]
- },
- {
   "n": "D4",
   "stage": "threads",
   "kind": "gap",
@@ -1339,258 +851,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "D5",
-  "stage": "threads",
-  "kind": "gap",
-  "title": "sleep() pauses a thread",
-  "q": "A thread counts down from n to 1 with a short pause after each number, then prints \"Go!\".",
-  "io": [
-   "n",
-   "n, n-1, ..., 1, then Go!"
-  ],
-  "start": "import java.util.*;\n\nclass Countdown implements Runnable {\n  int n;\n\n  Countdown(int n) {\n    this.n = n;\n  }\n\n  public void run() {\n    try {\n      for (int i = n; i >= 1; i--) {\n        System.out.println(i);\n        Thread.____;\n      }\n      System.out.println(\"Go!\");\n    } catch (____ e) {\n      System.out.println(\"Interrupted\");\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread t = new Thread(new Countdown(new Scanner(System.in).nextInt()));\n    t.start();\n    t.join();\n  }\n}",
-  "hint": "Thread.sleep(20) inside the loop; the catch needs InterruptedException.",
-  "sol": "import java.util.*;\n\nclass Countdown implements Runnable {\n  int n;\n\n  Countdown(int n) {\n    this.n = n;\n  }\n\n  public void run() {\n    try {\n      for (int i = n; i >= 1; i--) {\n        System.out.println(i);\n        Thread.sleep(20);\n      }\n      System.out.println(\"Go!\");\n    } catch (InterruptedException e) {\n      System.out.println(\"Interrupted\");\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread t = new Thread(new Countdown(new Scanner(System.in).nextInt()));\n    t.start();\n    t.join();\n  }\n}",
-  "inputs": [
-   "3",
-   "1",
-   "0",
-   "5",
-   "2",
-   "4"
-  ],
-  "learn": {
-   "t": "Thread.sleep(ms) pauses the current thread for that many milliseconds. It can throw InterruptedException. Inside run() you cannot write throws, so you must use try and catch.",
-   "c": "public void run() {\n  try {\n    Thread.sleep(100);\n  } catch (InterruptedException e) {\n    System.out.println(\"Interrupted\");\n  }\n}"
-  },
-  "expected": [
-   "3\n2\n1\nGo!",
-   "1\nGo!",
-   "Go!",
-   "5\n4\n3\n2\n1\nGo!",
-   "2\n1\nGo!",
-   "4\n3\n2\n1\nGo!"
-  ]
- },
- {
-  "n": "D6",
-  "stage": "threads",
-  "kind": "gap",
-  "title": "interrupt() wakes a sleeping thread",
-  "q": "A thread wants to sleep for a minute. Main wakes it up with an interrupt.",
-  "io": [
-   "the name of the thread",
-   "\"name sleeps\", \"name was interrupted\", \"main ends\""
-  ],
-  "start": "import java.util.*;\n\nclass Sleeper implements Runnable {\n  public void run() {\n    String name = Thread.currentThread().getName();\n    try {\n      System.out.println(name + \" sleeps\");\n      Thread.sleep(60000);\n      System.out.println(name + \" woke up by itself\");\n    } ____ {\n      System.out.println(name + \" was interrupted\");\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread t = new Thread(new Sleeper(), new Scanner(System.in).next());\n    t.start();\n    Thread.sleep(100);\n    t.____;\n    t.join();\n    System.out.println(\"main ends\");\n  }\n}",
-  "hint": "Call interrupt() on t after the short sleep of main.",
-  "sol": "import java.util.*;\n\nclass Sleeper implements Runnable {\n  public void run() {\n    String name = Thread.currentThread().getName();\n    try {\n      System.out.println(name + \" sleeps\");\n      Thread.sleep(60000);\n      System.out.println(name + \" woke up by itself\");\n    } catch (InterruptedException e) {\n      System.out.println(name + \" was interrupted\");\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread t = new Thread(new Sleeper(), new Scanner(System.in).next());\n    t.start();\n    Thread.sleep(100);\n    t.interrupt();\n    t.join();\n    System.out.println(\"main ends\");\n  }\n}",
-  "inputs": [
-   "worker",
-   "T1",
-   "Bear"
-  ],
-  "learn": {
-   "t": "t.interrupt() asks thread t to stop what it is doing. If t is sleeping or waiting, it wakes up at once with an InterruptedException. A thread that is busy computing only gets a flag, which it must check itself.",
-   "c": "t.interrupt();   // t is in sleep(): InterruptedException\n\ncatch (InterruptedException e) {\n  // the sleep ended early\n}"
-  },
-  "expected": [
-   "worker sleeps\nworker was interrupted\nmain ends",
-   "T1 sleeps\nT1 was interrupted\nmain ends",
-   "Bear sleeps\nBear was interrupted\nmain ends"
-  ]
- },
- {
-  "n": "D7",
-  "stage": "threads",
-  "kind": "gap",
-  "title": "A loop that stops when asked",
-  "q": "The thread counts for ever. Main interrupts it, and the loop must notice and end.",
-  "io": [
-   "a word",
-   "\"word stopped\", then \"counted: true\""
-  ],
-  "start": "import java.util.*;\n\nclass Busy extends Thread {\n  long count = 0;\n\n  public void run() {\n    while (____) {\n      count++;\n    }\n    System.out.println(getName() + \" stopped\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Busy b = new Busy();\n    b.setName(new Scanner(System.in).next());\n    b.start();\n    Thread.sleep(50);\n    b.____;\n    b.join();\n    System.out.println(\"counted: \" + (b.count > 0));\n  }\n}",
-  "hint": "The loop runs while the current thread is NOT interrupted.",
-  "sol": "import java.util.*;\n\nclass Busy extends Thread {\n  long count = 0;\n\n  public void run() {\n    while (!Thread.currentThread().isInterrupted()) {\n      count++;\n    }\n    System.out.println(getName() + \" stopped\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Busy b = new Busy();\n    b.setName(new Scanner(System.in).next());\n    b.start();\n    Thread.sleep(50);\n    b.interrupt();\n    b.join();\n    System.out.println(\"counted: \" + (b.count > 0));\n  }\n}",
-  "inputs": [
-   "worker",
-   "loop",
-   "T9"
-  ],
-  "learn": {
-   "t": "A busy thread is not stopped by interrupt(); only its flag is set. Check the flag in the loop condition with isInterrupted().",
-   "c": "while (!Thread.currentThread().isInterrupted()) {\n  // work\n}"
-  },
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ]
-  ],
-  "expected": [
-   "worker stopped\ncounted: true",
-   "loop stopped\ncounted: true",
-   "T9 stopped\ncounted: true"
-  ]
- },
- {
-  "n": "D8",
-  "stage": "threads",
-  "kind": "method",
-  "title": "Write the class: find the largest value",
-  "q": "Write the class MaxTask, a thread that finds the largest number in its part of the array. Main is complete: it gives one part to each of two threads.",
-  "io": [
-   "n (at least 2), then n integers",
-   "the largest value"
-  ],
-  "start": "import java.util.*;\n\n// write the class MaxTask here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n\n    MaxTask t1 = new MaxTask(a, 0, n / 2);\n    MaxTask t2 = new MaxTask(a, n / 2, n);\n    t1.start();\n    t2.start();\n    t1.join();\n    t2.join();\n    System.out.println(Math.max(t1.max, t2.max));\n  }\n}",
-  "hint": "Extend Thread. Fields: the array, from, to and max. In run() start max at a[from] and compare the rest.",
-  "sol": "import java.util.*;\n\nclass MaxTask extends Thread {\n  int[] a;\n  int from, to, max;\n\n  MaxTask(int[] a, int from, int to) {\n    this.a = a;\n    this.from = from;\n    this.to = to;\n  }\n\n  public void run() {\n    max = a[from];\n    for (int i = from + 1; i < to; i++) {\n      if (a[i] > max) max = a[i];\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n\n    MaxTask t1 = new MaxTask(a, 0, n / 2);\n    MaxTask t2 = new MaxTask(a, n / 2, n);\n    t1.start();\n    t2.start();\n    t1.join();\n    t2.join();\n    System.out.println(Math.max(t1.max, t2.max));\n  }\n}",
-  "inputs": [
-   "6\n3 9 2 8 1 7",
-   "2\n5 4",
-   "3\n-5 -2 -9",
-   "5\n1 2 3 4 5",
-   "4\n7 7 7 7",
-   "6\n100 1 1 1 1 99"
-  ],
-  "need": [
-   [
-    "extends\\s+Thread",
-    "MaxTask must extend Thread."
-   ]
-  ],
-  "expected": [
-   "9",
-   "5",
-   "-2",
-   "5",
-   "7",
-   "100"
-  ]
- },
- {
-  "n": "D9",
-  "stage": "threads",
-  "kind": "exam5",
-  "title": "Factorials, one thread each",
-  "q": "Read n numbers. Start one thread per number; each computes the factorial of its number. When all have finished, main prints the results in the order of the input.",
-  "io": [
-   "n, then n integers from 0 to 20",
-   "\"k! = result\" per number"
-  ],
-  "start": "import java.util.*;\n\n// write your thread class here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "Keep the threads in an array. One loop creates and starts them, a second loop joins them and prints. Use long for the result.",
-  "sol": "import java.util.*;\n\nclass FactorialTask extends Thread {\n  int k;\n  long result = 1;\n\n  FactorialTask(int k) {\n    this.k = k;\n  }\n\n  public void run() {\n    for (int i = 2; i <= k; i++) result *= i;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    FactorialTask[] tasks = new FactorialTask[n];\n    for (int i = 0; i < n; i++) {\n      tasks[i] = new FactorialTask(sc.nextInt());\n      tasks[i].start();\n    }\n    for (FactorialTask t : tasks) {\n      t.join();\n      System.out.println(t.k + \"! = \" + t.result);\n    }\n  }\n}",
-  "inputs": [
-   "3\n5 3 10",
-   "1\n0",
-   "2\n20 1",
-   "5\n1 2 3 4 5",
-   "4\n7 7 7 7",
-   "3\n13 0 12"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ]
-  ],
-  "expected": [
-   "5! = 120\n3! = 6\n10! = 3628800",
-   "0! = 1",
-   "20! = 2432902008176640000\n1! = 1",
-   "1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120",
-   "7! = 5040\n7! = 5040\n7! = 5040\n7! = 5040",
-   "13! = 6227020800\n0! = 1\n12! = 479001600"
-  ]
- },
- {
-  "n": "D10",
-  "stage": "threads",
-  "kind": "exam5",
-  "title": "Stages in the right order",
-  "q": "A build has n stages. Each stage runs in its own thread, named after the stage, and prints \"name started\", sleeps 10 ms and prints \"name finished\". A stage may begin only when the one before it has finished. At the end main prints \"Build complete\" and the number of stages.",
-  "io": [
-   "n, then n stage names",
-   "two lines per stage, then \"Build complete: n\""
-  ],
-  "start": "import java.util.*;\n\n// write your Runnable here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "Implement Runnable and take the name from Thread.currentThread().getName(). Call join() right after start(), inside the loop.",
-  "sol": "import java.util.*;\n\nclass Stage implements Runnable {\n  public void run() {\n    String name = Thread.currentThread().getName();\n    System.out.println(name + \" started\");\n    try {\n      Thread.sleep(10);\n    } catch (InterruptedException e) {\n      return;\n    }\n    System.out.println(name + \" finished\");\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    for (int i = 0; i < n; i++) {\n      Thread t = new Thread(new Stage(), sc.next());\n      t.start();\n      t.join();\n    }\n    System.out.println(\"Build complete: \" + n);\n  }\n}",
-  "inputs": [
-   "3\ncompile test deploy",
-   "1\nonly",
-   "2\nb a",
-   "4\nw x y z",
-   "3\ns1 s2 s3",
-   "5\na b c d e"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ]
-  ],
-  "expected": [
-   "compile started\ncompile finished\ntest started\ntest finished\ndeploy started\ndeploy finished\nBuild complete: 3",
-   "only started\nonly finished\nBuild complete: 1",
-   "b started\nb finished\na started\na finished\nBuild complete: 2",
-   "w started\nw finished\nx started\nx finished\ny started\ny finished\nz started\nz finished\nBuild complete: 4",
-   "s1 started\ns1 finished\ns2 started\ns2 finished\ns3 started\ns3 finished\nBuild complete: 3",
-   "a started\na finished\nb started\nb finished\nc started\nc finished\nd started\nd finished\ne started\ne finished\nBuild complete: 5"
-  ]
- },
- {
-  "n": "D11",
-  "stage": "threads",
-  "kind": "exam10",
-  "title": "Section results in parallel",
-  "q": "A college has n sections. For each section one thread computes the total, the highest mark and the number of students who passed (40 or more). After all threads have finished, main prints the sections by total, highest first (equal totals by name), and then the name of the section with the highest single mark (the first such section in the printed list).",
-  "io": [
-   "n, then per section: name, number of students k, and k marks",
-   "\"name total highest passed\" per section, then \"Topper in: name\""
-  ],
-  "start": "import java.util.*;\n\n// write your thread class here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "Write a class that extends Thread with the fields name, marks, total, highest and passed. Join all threads before you sort the list with a Comparator.",
-  "sol": "import java.util.*;\n\nclass Section extends Thread {\n  String title;\n  int[] marks;\n  int total, highest, passed;\n\n  Section(String title, int[] marks) {\n    this.title = title;\n    this.marks = marks;\n  }\n\n  public void run() {\n    for (int m : marks) {\n      total += m;\n      if (m > highest) highest = m;\n      if (m >= 40) passed++;\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    List<Section> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) {\n      String title = sc.next();\n      int[] marks = new int[sc.nextInt()];\n      for (int j = 0; j < marks.length; j++) marks[j] = sc.nextInt();\n      list.add(new Section(title, marks));\n    }\n    for (Section s : list) s.start();\n    for (Section s : list) s.join();\n    Collections.sort(list, new Comparator<Section>() {\n      public int compare(Section a, Section b) {\n        if (a.total != b.total) return Integer.compare(b.total, a.total);\n        return a.title.compareTo(b.title);\n      }\n    });\n    Section top = list.get(0);\n    for (Section s : list) {\n      System.out.println(s.title + \" \" + s.total + \" \" + s.highest + \" \" + s.passed);\n      if (s.highest > top.highest) top = s;\n    }\n    System.out.println(\"Topper in: \" + top.title);\n  }\n}",
-  "inputs": [
-   "3\nG1 3 50 60 70\nG2 2 99 20\nG3 3 60 60 60",
-   "1\nA 1 0",
-   "2\nY 2 10 90\nX 2 50 50",
-   "3\nc 2 40 39\nb 2 39 40\na 2 41 38",
-   "2\np 4 100 100 100 100\nq 1 100",
-   "4\na 1 10\nb 1 20\nc 1 30\nd 3 5 5 5"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ]
-  ],
-  "expected": [
-   "G1 180 70 3\nG3 180 60 3\nG2 119 99 1\nTopper in: G2",
-   "A 0 0 0\nTopper in: A",
-   "X 100 50 2\nY 100 90 1\nTopper in: Y",
-   "a 79 41 1\nb 79 40 1\nc 79 40 1\nTopper in: a",
-   "p 400 100 4\nq 100 100 1\nTopper in: p",
-   "c 30 30 0\nb 20 20 0\nd 15 5 0\na 10 10 0\nTopper in: c"
-  ]
- },
- {
   "n": "E1",
   "stage": "life",
   "kind": "gap",
@@ -1616,60 +876,6 @@ window.STEPS = [
    "Before start: NEW\nworker works\nAfter join: TERMINATED\nAlive: false",
    "Before start: NEW\nT1 works\nAfter join: TERMINATED\nAlive: false",
    "Before start: NEW\nabc works\nAfter join: TERMINATED\nAlive: false"
-  ]
- },
- {
-  "n": "E2",
-  "stage": "life",
-  "kind": "gap",
-  "title": "TIMED_WAITING: asleep with an end time",
-  "q": "Look at a thread while it sleeps.",
-  "io": [
-   "the name of the thread",
-   "\"name is TIMED_WAITING\", then \"name is TERMINATED\""
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread t = new Thread(new Runnable() {\n      public void run() {\n        try {\n          Thread.____;\n        } catch (InterruptedException e) { }\n      }\n    }, new Scanner(System.in).next());\n\n    t.start();\n    Thread.____;\n    System.out.println(t.getName() + \" is \" + ____);\n    t.join();\n    System.out.println(t.getName() + \" is \" + t.getState());\n  }\n}",
-  "hint": "The thread sleeps 400 ms, main only 100 ms, then looks at t.getState().",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread t = new Thread(new Runnable() {\n      public void run() {\n        try {\n          Thread.sleep(400);\n        } catch (InterruptedException e) { }\n      }\n    }, new Scanner(System.in).next());\n\n    t.start();\n    Thread.sleep(100);\n    System.out.println(t.getName() + \" is \" + t.getState());\n    t.join();\n    System.out.println(t.getName() + \" is \" + t.getState());\n  }\n}",
-  "inputs": [
-   "sleeper",
-   "T1",
-   "nap"
-  ],
-  "learn": {
-   "t": "A thread in sleep(ms), join(ms) or wait(ms) is TIMED_WAITING: it goes on by itself when the time is over. To see this state, main must wait a moment so that the thread has really fallen asleep.",
-   "c": "t.start();\nThread.sleep(100);   // give t time to fall asleep\nt.getState();        // TIMED_WAITING"
-  },
-  "expected": [
-   "sleeper is TIMED_WAITING\nsleeper is TERMINATED",
-   "T1 is TIMED_WAITING\nT1 is TERMINATED",
-   "nap is TIMED_WAITING\nnap is TERMINATED"
-  ]
- },
- {
-  "n": "E3",
-  "stage": "life",
-  "kind": "gap",
-  "title": "WAITING and BLOCKED",
-  "q": "Thread a holds a lock and sleeps. Thread b wants the same lock. Thread c waits for a with join(). Print the states of all three.",
-  "io": [
-   "a title, which is printed first",
-   "the title, then the three states"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  static final Object lock = new Object();\n\n  public static void main(String[] args) throws InterruptedException {\n    System.out.println(new Scanner(System.in).next());\n    Thread a = new Thread(new Runnable() {\n      public void run() {\n        synchronized (lock) {\n          try { Thread.sleep(500); } catch (InterruptedException e) { }\n        }\n      }\n    });\n    Thread b = new Thread(new Runnable() {\n      public void run() {\n        synchronized (____) { }\n      }\n    });\n    Thread c = new Thread(new Runnable() {\n      public void run() {\n        try { ____; } catch (InterruptedException e) { }\n      }\n    });\n    a.start();\n    Thread.sleep(100);\n    b.start();\n    c.start();\n    Thread.sleep(100);\n    System.out.println(\"a: \" + a.getState());\n    System.out.println(\"b: \" + b.getState());\n    System.out.println(\"c: \" + c.getState());\n  }\n}",
-  "hint": "b needs the same lock as a: synchronized (lock). c calls a.join().",
-  "sol": "import java.util.*;\n\npublic class Main {\n  static final Object lock = new Object();\n\n  public static void main(String[] args) throws InterruptedException {\n    System.out.println(new Scanner(System.in).next());\n    Thread a = new Thread(new Runnable() {\n      public void run() {\n        synchronized (lock) {\n          try { Thread.sleep(500); } catch (InterruptedException e) { }\n        }\n      }\n    });\n    Thread b = new Thread(new Runnable() {\n      public void run() {\n        synchronized (lock) { }\n      }\n    });\n    Thread c = new Thread(new Runnable() {\n      public void run() {\n        try { a.join(); } catch (InterruptedException e) { }\n      }\n    });\n    a.start();\n    Thread.sleep(100);\n    b.start();\n    c.start();\n    Thread.sleep(100);\n    System.out.println(\"a: \" + a.getState());\n    System.out.println(\"b: \" + b.getState());\n    System.out.println(\"c: \" + c.getState());\n  }\n}",
-  "inputs": [
-   "States",
-   "Run2"
-  ],
-  "learn": {
-   "t": "WAITING: waiting for another thread without an end time, with join() or wait(). BLOCKED: waiting to enter a synchronized block because another thread holds the lock. synchronized (lock) { } lets in one thread at a time.",
-   "c": "synchronized (lock) {   // others that want this lock: BLOCKED\n  ...\n}\na.join();               // the caller is WAITING"
-  },
-  "expected": [
-   "States\na: TIMED_WAITING\nb: BLOCKED\nc: WAITING",
-   "Run2\na: TIMED_WAITING\nb: BLOCKED\nc: WAITING"
   ]
  },
  {
@@ -1704,192 +910,6 @@ window.STEPS = [
    "Daemon: true\nwork 1\nwork 2\nwork 3\nwork 4\nwork 5",
    "Daemon: true\nwork 1\nwork 2",
    "Daemon: true\nwork 1\nwork 2\nwork 3\nwork 4"
-  ]
- },
- {
-  "n": "E5",
-  "stage": "life",
-  "kind": "gap",
-  "title": "Priorities",
-  "q": "Give three threads the lowest, the normal and the highest priority, then set one to the value that was read.",
-  "io": [
-   "p, a number from 1 to 10",
-   "the three standard priorities, then p"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    int p = new Scanner(System.in).nextInt();\n    Thread low = new Thread(), normal = new Thread(), high = new Thread();\n    low.setPriority(Thread.____);\n    high.setPriority(Thread.____);\n    System.out.println(low.getPriority() + \" \" + normal.getPriority() + \" \" + high.____);\n    low.____;\n    System.out.println(low.getPriority());\n  }\n}",
-  "hint": "Thread.MIN_PRIORITY, Thread.MAX_PRIORITY, setPriority, getPriority.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  public static void main(String[] args) {\n    int p = new Scanner(System.in).nextInt();\n    Thread low = new Thread(), normal = new Thread(), high = new Thread();\n    low.setPriority(Thread.MIN_PRIORITY);\n    high.setPriority(Thread.MAX_PRIORITY);\n    System.out.println(low.getPriority() + \" \" + normal.getPriority() + \" \" + high.getPriority());\n    low.setPriority(p);\n    System.out.println(low.getPriority());\n  }\n}",
-  "inputs": [
-   "7",
-   "1",
-   "10",
-   "5",
-   "3",
-   "9"
-  ],
-  "learn": {
-   "t": "A priority from 1 to 10 is a hint to the scheduler, never a guarantee of the order. The constants are MIN_PRIORITY (1), NORM_PRIORITY (5) and MAX_PRIORITY (10). A new thread gets the priority of the thread that created it; for main that is 5. Other values throw IllegalArgumentException.",
-   "c": "t.setPriority(Thread.MAX_PRIORITY);\nt.getPriority();   // 10"
-  },
-  "expected": [
-   "1 5 10\n7",
-   "1 5 10\n1",
-   "1 5 10\n10",
-   "1 5 10\n5",
-   "1 5 10\n3",
-   "1 5 10\n9"
-  ]
- },
- {
-  "n": "E6",
-  "stage": "life",
-  "kind": "fix",
-  "title": "Fix the bug: started twice",
-  "q": "The task should run n times, each time in a thread, one after the other. The program crashes with IllegalThreadStateException. Fix it.",
-  "io": [
-   "n",
-   "\"run 1\" to \"run n\""
-  ],
-  "start": "import java.util.*;\n\nclass Task implements Runnable {\n  int runs = 0;\n\n  public void run() {\n    runs++;\n    System.out.println(\"run \" + runs);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    int n = new Scanner(System.in).nextInt();\n    Task task = new Task();\n    Thread t = new Thread(task);\n    for (int i = 0; i < n; i++) {\n      t.start();\n      t.join();\n    }\n  }\n}",
-  "hint": "Move the line that creates the thread into the loop.",
-  "sol": "import java.util.*;\n\nclass Task implements Runnable {\n  int runs = 0;\n\n  public void run() {\n    runs++;\n    System.out.println(\"run \" + runs);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    int n = new Scanner(System.in).nextInt();\n    Task task = new Task();\n    for (int i = 0; i < n; i++) {\n      Thread t = new Thread(task);\n      t.start();\n      t.join();\n    }\n  }\n}",
-  "inputs": [
-   "3",
-   "1",
-   "0",
-   "5",
-   "2",
-   "4"
-  ],
-  "learn": {
-   "t": "A thread can be started only once, even when it has finished. To do the same work again, create a new Thread object. The Runnable can be used again.",
-   "c": "Thread t = new Thread(task);\nt.start();\nt.join();\nt.start();   // IllegalThreadStateException"
-  },
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ]
-  ],
-  "expected": [
-   "run 1\nrun 2\nrun 3",
-   "run 1",
-   "",
-   "run 1\nrun 2\nrun 3\nrun 4\nrun 5",
-   "run 1\nrun 2",
-   "run 1\nrun 2\nrun 3\nrun 4"
-  ]
- },
- {
-  "n": "E7",
-  "stage": "life",
-  "kind": "method",
-  "title": "Write a method: describe a thread",
-  "q": "Complete describe(t). It returns the text \"name, priority p, daemon or user, state\" for a thread.",
-  "io": [
-   "n, then n lines \"name priority daemon\" (daemon is true or false)",
-   "one description per thread, for example \"T1, priority 7, user, NEW\""
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  static String describe(Thread t) {\n    // write your code here\n    return \"\";\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    for (int i = 0; i < n; i++) {\n      Thread t = new Thread(sc.next());\n      t.setPriority(sc.nextInt());\n      t.setDaemon(sc.nextBoolean());\n      System.out.println(describe(t));\n    }\n  }\n}",
-  "hint": "getName(), getPriority(), isDaemon(), getState(). Use isDaemon() ? \"daemon\" : \"user\".",
-  "sol": "import java.util.*;\n\npublic class Main {\n  static String describe(Thread t) {\n    return t.getName() + \", priority \" + t.getPriority() + \", \"\n        + (t.isDaemon() ? \"daemon\" : \"user\") + \", \" + t.getState();\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    for (int i = 0; i < n; i++) {\n      Thread t = new Thread(sc.next());\n      t.setPriority(sc.nextInt());\n      t.setDaemon(sc.nextBoolean());\n      System.out.println(describe(t));\n    }\n  }\n}",
-  "inputs": [
-   "2\nT1 7 false\nT2 1 true",
-   "1\nx 5 false",
-   "3\na 10 true\nb 10 false\nc 1 false",
-   "1\nlog 2 true",
-   "2\np 3 true\nq 4 true",
-   "4\nw 1 false\nx 2 true\ny 3 false\nz 4 true"
-  ],
-  "expected": [
-   "T1, priority 7, user, NEW\nT2, priority 1, daemon, NEW",
-   "x, priority 5, user, NEW",
-   "a, priority 10, daemon, NEW\nb, priority 10, user, NEW\nc, priority 1, user, NEW",
-   "log, priority 2, daemon, NEW",
-   "p, priority 3, daemon, NEW\nq, priority 4, daemon, NEW",
-   "w, priority 1, user, NEW\nx, priority 2, daemon, NEW\ny, priority 3, user, NEW\nz, priority 4, daemon, NEW"
-  ]
- },
- {
-  "n": "E8",
-  "stage": "life",
-  "kind": "exam5",
-  "title": "Trace the life of a thread",
-  "q": "For each name, create a thread that sleeps 120 ms. Print its state before start(), again 40 ms after start(), and after join(). Handle the threads one after the other.",
-  "io": [
-   "n, then n names",
-   "\"name: NEW -> TIMED_WAITING -> TERMINATED\" per thread, made from the real states"
-  ],
-  "start": "import java.util.*;\n\n// write your Runnable here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "Save each state in a Thread.State variable (or a String) at the right moment and print the line at the end.",
-  "sol": "import java.util.*;\n\nclass Nap implements Runnable {\n  public void run() {\n    try {\n      Thread.sleep(120);\n    } catch (InterruptedException e) {\n      return;\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    for (int i = 0; i < n; i++) {\n      Thread t = new Thread(new Nap(), sc.next());\n      Thread.State s1 = t.getState();\n      t.start();\n      Thread.sleep(40);\n      Thread.State s2 = t.getState();\n      t.join();\n      System.out.println(t.getName() + \": \" + s1 + \" -> \" + s2 + \" -> \" + t.getState());\n    }\n  }\n}",
-  "inputs": [
-   "2\nT1 T2",
-   "1\nworker",
-   "3\na b c"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "getState\\s*\\(",
-    "Read the real state with getState()."
-   ]
-  ],
-  "expected": [
-   "T1: NEW -> TIMED_WAITING -> TERMINATED\nT2: NEW -> TIMED_WAITING -> TERMINATED",
-   "worker: NEW -> TIMED_WAITING -> TERMINATED",
-   "a: NEW -> TIMED_WAITING -> TERMINATED\nb: NEW -> TIMED_WAITING -> TERMINATED\nc: NEW -> TIMED_WAITING -> TERMINATED"
-  ]
- },
- {
-  "n": "E9",
-  "stage": "life",
-  "kind": "exam5",
-  "title": "Workers with a supervisor",
-  "q": "Create n worker threads with the given names and priorities, and one daemon thread named \"supervisor\" that loops for ever with short sleeps. Start the supervisor, then the workers. Each worker computes the sum 1 to k. When all workers have finished, print \"name priority sum\" for each, highest priority first (equal priorities in the order of input), then \"supervisor alive: \" and whether it is alive, and \"daemon: \" and whether it is a daemon.",
-  "io": [
-   "n, then n lines \"name priority k\"",
-   "the lines described above"
-  ],
-  "start": "import java.util.*;\n\n// write your thread class here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "setDaemon(true) before start(). Collections.sort keeps equal items in their order, so a Comparator on the priority is enough.",
-  "sol": "import java.util.*;\n\nclass Worker extends Thread {\n  int k;\n  long sum;\n\n  Worker(String name, int priority, int k) {\n    super(name);\n    setPriority(priority);\n    this.k = k;\n  }\n\n  public void run() {\n    for (int i = 1; i <= k; i++) sum += i;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Thread supervisor = new Thread(new Runnable() {\n      public void run() {\n        while (true) {\n          try { Thread.sleep(20); } catch (InterruptedException e) { return; }\n        }\n      }\n    }, \"supervisor\");\n    supervisor.setDaemon(true);\n    supervisor.start();\n\n    List<Worker> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(new Worker(sc.next(), sc.nextInt(), sc.nextInt()));\n    for (Worker w : list) w.start();\n    for (Worker w : list) w.join();\n    Collections.sort(list, new Comparator<Worker>() {\n      public int compare(Worker a, Worker b) {\n        return Integer.compare(b.getPriority(), a.getPriority());\n      }\n    });\n    for (Worker w : list) System.out.println(w.getName() + \" \" + w.getPriority() + \" \" + w.sum);\n    System.out.println(\"supervisor alive: \" + supervisor.isAlive());\n    System.out.println(\"daemon: \" + supervisor.isDaemon());\n  }\n}",
-  "inputs": [
-   "3\nA 2 10\nB 9 100\nC 5 4",
-   "1\nx 5 0",
-   "3\nc 5 1\nb 5 2\na 5 3",
-   "2\np 1 1000\nq 10 100000",
-   "4\na 3 5\nb 4 5\nc 3 6\nd 4 6",
-   "2\nm 7 1\nn 8 2"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "setDaemon\\s*\\(\\s*true",
-    "The supervisor must be a daemon: setDaemon(true)."
-   ]
-  ],
-  "expected": [
-   "B 9 5050\nC 5 10\nA 2 55\nsupervisor alive: true\ndaemon: true",
-   "x 5 0\nsupervisor alive: true\ndaemon: true",
-   "c 5 1\nb 5 3\na 5 6\nsupervisor alive: true\ndaemon: true",
-   "q 10 5000050000\np 1 500500\nsupervisor alive: true\ndaemon: true",
-   "b 4 15\nd 4 21\na 3 15\nc 3 21\nsupervisor alive: true\ndaemon: true",
-   "n 8 3\nm 7 1\nsupervisor alive: true\ndaemon: true"
   ]
  },
  {
@@ -1973,126 +993,6 @@ window.STEPS = [
   ]
  },
  {
-  "n": "F3",
-  "stage": "sync",
-  "kind": "gap",
-  "title": "Two locks for two independent things",
-  "q": "Likes and views have nothing to do with each other. Give each its own lock, so that counting views never has to wait for likes.",
-  "io": [
-   "n",
-   "likes and views"
-  ],
-  "start": "import java.util.*;\n\nclass Post {\n  int likes, views;\n  private final Object likeLock = new Object();\n  private final Object viewLock = ____;\n\n  void like() {\n    synchronized (likeLock) { likes++; }\n  }\n\n  void view() {\n    ____ { views++; }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    int n = new Scanner(System.in).nextInt();\n    Post p = new Post();\n    Runnable visitor = new Runnable() {\n      public void run() {\n        for (int i = 0; i < n; i++) {\n          p.view();\n          if (i % 2 == 0) p.like();\n        }\n      }\n    };\n    Thread a = new Thread(visitor), b = new Thread(visitor);\n    a.start();\n    b.start();\n    a.join();\n    b.join();\n    System.out.println(\"likes \" + p.likes);\n    System.out.println(\"views \" + p.views);\n  }\n}",
-  "hint": "new Object() as the second lock; synchronized (viewLock) for the views.",
-  "sol": "import java.util.*;\n\nclass Post {\n  int likes, views;\n  private final Object likeLock = new Object();\n  private final Object viewLock = new Object();\n\n  void like() {\n    synchronized (likeLock) { likes++; }\n  }\n\n  void view() {\n    synchronized (viewLock) { views++; }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    int n = new Scanner(System.in).nextInt();\n    Post p = new Post();\n    Runnable visitor = new Runnable() {\n      public void run() {\n        for (int i = 0; i < n; i++) {\n          p.view();\n          if (i % 2 == 0) p.like();\n        }\n      }\n    };\n    Thread a = new Thread(visitor), b = new Thread(visitor);\n    a.start();\n    b.start();\n    a.join();\n    b.join();\n    System.out.println(\"likes \" + p.likes);\n    System.out.println(\"views \" + p.views);\n  }\n}",
-  "inputs": [
-   "100000",
-   "1",
-   "0",
-   "50001",
-   "200000",
-   "7"
-  ],
-  "learn": {
-   "t": "Any object can be a lock. Two blocks exclude each other only if they use the same lock object. Separate locks for independent data let more threads work at once.",
-   "c": "private final Object lockA = new Object();\nprivate final Object lockB = new Object();\n\nsynchronized (lockA) { a++; }\nsynchronized (lockB) { b++; }"
-  },
-  "need": [
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
-  ],
-  "expected": [
-   "likes 100000\nviews 200000",
-   "likes 2\nviews 2",
-   "likes 0\nviews 0",
-   "likes 50002\nviews 100002",
-   "likes 200000\nviews 400000",
-   "likes 8\nviews 14"
-  ]
- },
- {
-  "n": "F4",
-  "stage": "sync",
-  "kind": "fix",
-  "title": "Fix the bug: a lock that locks nothing",
-  "q": "The total comes out wrong although there is a synchronized block. Find out why and fix it.",
-  "io": [
-   "n",
-   "the total, which should be 3n"
-  ],
-  "start": "import java.util.*;\n\npublic class Main {\n  static int total = 0;\n\n  static void add() {\n    synchronized (new Object()) {\n      total++;\n    }\n  }\n\n  public static void main(String[] args) throws InterruptedException {\n    int n = new Scanner(System.in).nextInt();\n    Thread[] t = new Thread[3];\n    for (int i = 0; i < 3; i++) {\n      t[i] = new Thread(new Runnable() {\n        public void run() {\n          for (int k = 0; k < n; k++) add();\n        }\n      });\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n    System.out.println(total);\n  }\n}",
-  "hint": "Lock something all three threads share, for example Main.class.",
-  "sol": "import java.util.*;\n\npublic class Main {\n  static int total = 0;\n\n  static void add() {\n    synchronized (Main.class) {\n      total++;\n    }\n  }\n\n  public static void main(String[] args) throws InterruptedException {\n    int n = new Scanner(System.in).nextInt();\n    Thread[] t = new Thread[3];\n    for (int i = 0; i < 3; i++) {\n      t[i] = new Thread(new Runnable() {\n        public void run() {\n          for (int k = 0; k < n; k++) add();\n        }\n      });\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n    System.out.println(total);\n  }\n}",
-  "inputs": [
-   "100000",
-   "1",
-   "0",
-   "200000",
-   "99999",
-   "150000"
-  ],
-  "learn": {
-   "t": "Threads exclude each other only when they lock the same object. new Object() inside the method makes a new lock every time, so nobody ever waits. The lock must be one shared object; for static data it is usually the class itself.",
-   "c": "synchronized (Main.class) { ... }          // one lock for the class\n\nstatic final Object lock = new Object();   // or one shared object"
-  },
-  "need": [
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
-  ],
-  "expected": [
-   "300000",
-   "3",
-   "0",
-   "600000",
-   "299997",
-   "450000"
-  ]
- },
- {
-  "n": "F5",
-  "stage": "sync",
-  "kind": "fix",
-  "title": "Fix the bug: check and act must stay together",
-  "q": "Ten people each want to take the same amount from one account. The balance must never go below 0, but it does. Fix withdraw.",
-  "io": [
-   "the balance, then the amount each person wants",
-   "\"paid: k\" and \"left: b\""
-  ],
-  "start": "import java.util.*;\n\nclass Account {\n  int balance;\n\n  Account(int balance) {\n    this.balance = balance;\n  }\n\n  boolean withdraw(int amount) {\n    if (balance < amount) return false;\n    pause();\n    synchronized (this) {\n      balance -= amount;\n    }\n    return true;\n  }\n\n  void pause() {   // makes the bug easy to see\n    try { Thread.sleep(3); } catch (InterruptedException e) { }\n  }\n}\n\nclass Person extends Thread {\n  Account acc;\n  int amount;\n  boolean paid;\n\n  Person(Account acc, int amount) {\n    this.acc = acc;\n    this.amount = amount;\n  }\n\n  public void run() {\n    paid = acc.withdraw(amount);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    Account acc = new Account(sc.nextInt());\n    int amount = sc.nextInt(), paid = 0;\n    Person[] p = new Person[10];\n    for (int i = 0; i < 10; i++) p[i] = new Person(acc, amount);\n    for (Person x : p) x.start();\n    for (Person x : p) x.join();\n    for (Person x : p) if (x.paid) paid++;\n    System.out.println(\"paid: \" + paid);\n    System.out.println(\"left: \" + acc.balance);\n  }\n}",
-  "hint": "Make the whole method synchronized, not only the last lines.",
-  "sol": "import java.util.*;\n\nclass Account {\n  int balance;\n\n  Account(int balance) {\n    this.balance = balance;\n  }\n\n  synchronized boolean withdraw(int amount) {\n    if (balance < amount) return false;\n    pause();\n    balance -= amount;\n    return true;\n  }\n\n  void pause() {   // makes the bug easy to see\n    try { Thread.sleep(3); } catch (InterruptedException e) { }\n  }\n}\n\nclass Person extends Thread {\n  Account acc;\n  int amount;\n  boolean paid;\n\n  Person(Account acc, int amount) {\n    this.acc = acc;\n    this.amount = amount;\n  }\n\n  public void run() {\n    paid = acc.withdraw(amount);\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    Account acc = new Account(sc.nextInt());\n    int amount = sc.nextInt(), paid = 0;\n    Person[] p = new Person[10];\n    for (int i = 0; i < 10; i++) p[i] = new Person(acc, amount);\n    for (Person x : p) x.start();\n    for (Person x : p) x.join();\n    for (Person x : p) if (x.paid) paid++;\n    System.out.println(\"paid: \" + paid);\n    System.out.println(\"left: \" + acc.balance);\n  }\n}",
-  "inputs": [
-   "500 100",
-   "1000 100",
-   "50 100",
-   "350 100",
-   "99 10",
-   "7 2"
-  ],
-  "learn": {
-   "t": "If you check a condition and then act on it, both must be inside the same lock. Otherwise another thread can change the data between the check and the action.",
-   "c": "synchronized boolean take(int x) {\n  if (balance < x) return false;   // check\n  balance -= x;                    // act\n  return true;\n}"
-  },
-  "need": [
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
-  ],
-  "expected": [
-   "paid: 5\nleft: 0",
-   "paid: 10\nleft: 0",
-   "paid: 0\nleft: 50",
-   "paid: 3\nleft: 50",
-   "paid: 9\nleft: 9",
-   "paid: 3\nleft: 1"
-  ]
- },
- {
   "n": "F6",
   "stage": "sync",
   "kind": "gap",
@@ -2125,261 +1025,1366 @@ window.STEPS = [
    "T1 stopped",
    "loop stopped"
   ]
+ }
+];
+// The four TestPad assignments, as exam questions.
+window.EXAM_SETS = [
+ {
+  "id": "L",
+  "lect": "",
+  "title": "ArrayList",
+  "sub": "Assignment 4 on TestPad"
  },
  {
-  "n": "F7",
-  "stage": "sync",
-  "kind": "method",
-  "title": "Write the class: a safe bank account",
-  "q": "Write the class BankAccount with the methods deposit(amount), withdraw(amount), which returns false and changes nothing if there is not enough money, and getBalance(). It must be safe for many threads. Main is complete.",
-  "io": [
-   "the first balance, n and the amount",
-   "the balance after n threads each deposited 100 times and withdrew 99 times, then one withdrawal that is too large"
-  ],
-  "start": "import java.util.*;\n\n// write the class BankAccount here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    BankAccount acc = new BankAccount(sc.nextInt());\n    int n = sc.nextInt(), amount = sc.nextInt();\n    Thread[] t = new Thread[n];\n    for (int i = 0; i < n; i++) {\n      t[i] = new Thread(new Runnable() {\n        public void run() {\n          acc.deposit(amount);\n          for (int k = 0; k < 99; k++) {\n            acc.deposit(amount);\n            acc.withdraw(amount);\n          }\n        }\n      });\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n    System.out.println(acc.getBalance());\n    System.out.println(acc.withdraw(acc.getBalance() + 1));\n    System.out.println(acc.getBalance());\n  }\n}",
-  "hint": "All three methods are synchronized. withdraw checks first.",
-  "sol": "import java.util.*;\n\nclass BankAccount {\n  private int balance;\n\n  BankAccount(int balance) {\n    this.balance = balance;\n  }\n\n  synchronized void deposit(int amount) {\n    balance += amount;\n  }\n\n  synchronized boolean withdraw(int amount) {\n    if (amount > balance) return false;\n    balance -= amount;\n    return true;\n  }\n\n  synchronized int getBalance() {\n    return balance;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    BankAccount acc = new BankAccount(sc.nextInt());\n    int n = sc.nextInt(), amount = sc.nextInt();\n    Thread[] t = new Thread[n];\n    for (int i = 0; i < n; i++) {\n      t[i] = new Thread(new Runnable() {\n        public void run() {\n          acc.deposit(amount);\n          for (int k = 0; k < 99; k++) {\n            acc.deposit(amount);\n            acc.withdraw(amount);\n          }\n        }\n      });\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n    System.out.println(acc.getBalance());\n    System.out.println(acc.withdraw(acc.getBalance() + 1));\n    System.out.println(acc.getBalance());\n  }\n}",
-  "inputs": [
-   "1000 5 10",
-   "0 1 1",
-   "50 10 7",
-   "1 2 100",
-   "0 8 25",
-   "300 3 0"
-  ],
-  "need": [
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
-  ],
-  "expected": [
-   "1050\nfalse\n1050",
-   "1\nfalse\n1",
-   "120\nfalse\n120",
-   "201\nfalse\n201",
-   "200\nfalse\n200",
-   "300\nfalse\n300"
-  ]
+  "id": "S",
+  "lect": "",
+  "title": "Set",
+  "sub": "Assignment 3 on TestPad"
  },
  {
-  "n": "F8",
-  "stage": "sync",
+  "id": "M",
+  "lect": "",
+  "title": "Map",
+  "sub": "Assignment 2 on TestPad"
+ },
+ {
+  "id": "Q",
+  "lect": "",
+  "title": "Queue",
+  "sub": "Assignment 1 on TestPad"
+ }
+];
+window.EXAM = [
+ {
+  "n": "L1",
+  "stage": "L",
   "kind": "exam5",
-  "title": "One counter, many threads",
-  "q": "Start n threads. Each one adds 1 to a shared counter m times. Print the expected and the actual result and \"Correct\" or \"Wrong\".",
+  "title": "ArrayList Sum",
+  "q": "Write sumList(list). It returns the sum of all elements of the list.",
   "io": [
-   "n and m",
-   "\"Expected: x\", \"Actual: y\", then Correct or Wrong"
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the sum, one line per test case"
   ],
-  "start": "import java.util.*;\n\n// write your classes here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "A Counter class with a synchronized add(). Keep the threads in an array and join them all before printing.",
-  "sol": "import java.util.*;\n\nclass Counter {\n  private int count = 0;\n\n  synchronized void add() {\n    count++;\n  }\n\n  int get() {\n    return count;\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), m = sc.nextInt();\n    Counter c = new Counter();\n    Thread[] t = new Thread[n];\n    for (int i = 0; i < n; i++) {\n      t[i] = new Thread(new Runnable() {\n        public void run() {\n          for (int k = 0; k < m; k++) c.add();\n        }\n      });\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n    System.out.println(\"Expected: \" + n * m);\n    System.out.println(\"Actual: \" + c.get());\n    System.out.println(c.get() == n * m ? \"Correct\" : \"Wrong\");\n  }\n}",
+  "start": "import java.util.*;\n\nclass Solution {\n  public int sumList(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().sumList(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Start with sum = 0 and add every element in a for-each loop.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int sumList(ArrayList<Integer> list) {\n    int sum = 0;\n    for (int x : list) sum += x;\n    return sum;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().sumList(read(sc, sc.nextInt())));\n    }\n  }\n}",
   "inputs": [
-   "4 50000",
-   "1 1",
-   "10 10000",
-   "3 0",
-   "2 200000",
-   "20 5000"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
+   "2\n5\n1 2 3 4 5\n3\n10 20 30",
+   "2\n1\n-5\n4\n0 0 0 0",
+   "3\n2\n100 200\n5\n-1 -2 -3 -4 -5\n3\n1 1 1",
+   "1\n1\n10000",
+   "2\n4\n-10000 10000 -1 1\n2\n7 7",
+   "1\n10\n1 2 3 4 5 6 7 8 9 10"
   ],
   "expected": [
-   "Expected: 200000\nActual: 200000\nCorrect",
-   "Expected: 1\nActual: 1\nCorrect",
-   "Expected: 100000\nActual: 100000\nCorrect",
-   "Expected: 0\nActual: 0\nCorrect",
-   "Expected: 400000\nActual: 400000\nCorrect",
-   "Expected: 100000\nActual: 100000\nCorrect"
+   "15\n60",
+   "-5\n0",
+   "300\n-15\n3",
+   "10000",
+   "0\n14",
+   "55"
   ]
  },
  {
-  "n": "F9",
-  "stage": "sync",
+  "n": "L2",
+  "stage": "L",
   "kind": "exam5",
-  "title": "Ticket counter",
-  "q": "A show has s seats. n customers, each a thread, all want k seats at the same time. A booking succeeds only if k seats are still free. Print how many bookings succeeded, how many failed and how many seats are left.",
+  "title": "Find Maximum in ArrayList",
+  "q": "Write findMax(list). It returns the largest element.",
   "io": [
-   "s, n and k",
-   "\"Booked: a\", \"Failed: b\", \"Left: c\""
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the largest element, one line per test case"
   ],
-  "start": "import java.util.*;\n\n// write your classes here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "A class with the seats and the two counters, and one synchronized method book(k) that checks and then changes them.",
-  "sol": "import java.util.*;\n\nclass Show {\n  int seats, booked, failed;\n\n  Show(int seats) {\n    this.seats = seats;\n  }\n\n  synchronized void book(int k) {\n    if (seats >= k) {\n      seats -= k;\n      booked++;\n    } else {\n      failed++;\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    Show show = new Show(sc.nextInt());\n    int n = sc.nextInt(), k = sc.nextInt();\n    Thread[] t = new Thread[n];\n    for (int i = 0; i < n; i++) {\n      t[i] = new Thread(new Runnable() {\n        public void run() {\n          show.book(k);\n        }\n      });\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n    System.out.println(\"Booked: \" + show.booked);\n    System.out.println(\"Failed: \" + show.failed);\n    System.out.println(\"Left: \" + show.seats);\n  }\n}",
+  "start": "import java.util.*;\n\nclass Solution {\n  public int findMax(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().findMax(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Collections.max(list) does it. By hand: start with list.get(0), not with 0, because all numbers can be negative.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int findMax(ArrayList<Integer> list) {\n    int max = list.get(0);\n    for (int x : list) {\n      if (x > max) max = x;\n    }\n    return max;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().findMax(read(sc, sc.nextInt())));\n    }\n  }\n}",
   "inputs": [
-   "10 6 2",
-   "5 3 2",
-   "0 2 1",
-   "100 30 3",
-   "100 40 3",
-   "7 1 7"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
+   "2\n5\n1 3 7 2 5\n4\n-10 -2 -30 -5",
+   "2\n1\n100\n3\n0 -1 1",
+   "3\n3\n5 5 5\n4\n-5 -4 -3 -2\n2\n99 100",
+   "1\n1\n-10000",
+   "2\n3\n9 1 2\n3\n1 2 9",
+   "1\n6\n-7 -7 -7 -8 -7 -9"
   ],
   "expected": [
-   "Booked: 5\nFailed: 1\nLeft: 0",
-   "Booked: 2\nFailed: 1\nLeft: 1",
-   "Booked: 0\nFailed: 2\nLeft: 0",
-   "Booked: 30\nFailed: 0\nLeft: 10",
-   "Booked: 33\nFailed: 7\nLeft: 1",
-   "Booked: 1\nFailed: 0\nLeft: 0"
+   "7\n-2",
+   "100\n1",
+   "5\n-2\n100",
+   "-10000",
+   "9\n9",
+   "-7"
   ]
  },
  {
-  "n": "F10",
-  "stage": "sync",
-  "kind": "exam10",
-  "title": "Bank with several tellers",
-  "q": "A bank has accounts that all start at 0. n tellers work at the same time, each in its own thread, and each has a list of transactions \"account amount\"; a negative amount is a withdrawal, and an account may go below 0. After all tellers have finished, print every account in alphabetical order with its balance, then the number of transactions and the sum of all balances.",
+  "n": "L3",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Reverse an ArrayList",
+  "q": "Write reverseList(list). It returns the list in reverse order.",
   "io": [
-   "n, then per teller: k, followed by k pairs \"account amount\"",
-   "\"account balance\" per account, then \"Transactions: x\" and \"Total: y\""
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the reversed list, one line per test case"
   ],
-  "start": "import java.util.*;\n\n// write your classes here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "A Bank class with a TreeMap<String, Integer> and a transaction counter, and one synchronized method apply(account, amount). Read all input in main before starting the threads.",
-  "sol": "import java.util.*;\n\nclass Bank {\n  Map<String, Integer> balance = new TreeMap<>();\n  int transactions = 0;\n\n  synchronized void apply(String account, int amount) {\n    balance.put(account, balance.getOrDefault(account, 0) + amount);\n    transactions++;\n  }\n}\n\nclass Teller extends Thread {\n  Bank bank;\n  List<String> accounts = new ArrayList<>();\n  List<Integer> amounts = new ArrayList<>();\n\n  Teller(Bank bank) {\n    this.bank = bank;\n  }\n\n  public void run() {\n    for (int i = 0; i < accounts.size(); i++) bank.apply(accounts.get(i), amounts.get(i));\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    Bank bank = new Bank();\n    List<Teller> tellers = new ArrayList<>();\n    for (int i = 0; i < n; i++) {\n      Teller t = new Teller(bank);\n      int k = sc.nextInt();\n      while (k-- > 0) {\n        t.accounts.add(sc.next());\n        t.amounts.add(sc.nextInt());\n      }\n      tellers.add(t);\n    }\n    for (Teller t : tellers) t.start();\n    for (Teller t : tellers) t.join();\n    int total = 0;\n    for (Map.Entry<String, Integer> e : bank.balance.entrySet()) {\n      System.out.println(e.getKey() + \" \" + e.getValue());\n      total += e.getValue();\n    }\n    System.out.println(\"Transactions: \" + bank.transactions);\n    System.out.println(\"Total: \" + total);\n  }\n}",
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> reverseList(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().reverseList(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Collections.reverse(list) turns the list around and returns nothing, so return list on the next line. By hand: walk from size() - 1 down to 0 and add to a new list.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> reverseList(ArrayList<Integer> list) {\n    ArrayList<Integer> result = new ArrayList<>();\n    for (int i = list.size() - 1; i >= 0; i--) {\n      result.add(list.get(i));\n    }\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().reverseList(read(sc, sc.nextInt())));\n    }\n  }\n}",
   "inputs": [
-   "2\n3 A 100 B 50 A -30\n2 B 25 C 10",
-   "1\n1 X -5",
-   "3\n1 c 1\n1 b 1\n1 a 1",
-   "2\n0\n2 m 10 m -10",
-   "4\n2 a 5 b 5\n2 a 5 b 5\n2 a 5 b 5\n2 a 5 b 5",
-   "3\n2 z 100 y 200\n2 y -200 z -100\n1 x 7"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
+   "2\n5\n1 2 3 4 5\n3\n10 20 30",
+   "2\n1\n7\n4\n-1 -2 -3 -4",
+   "3\n3\n1 1 1\n2\n0 -1\n6\n1 2 3 4 5 6",
+   "1\n2\n5 5",
+   "2\n4\n9 8 7 6\n3\n1 2 1",
+   "1\n7\n0 1 0 2 0 3 4"
   ],
   "expected": [
-   "A 70\nB 75\nC 10\nTransactions: 5\nTotal: 155",
-   "X -5\nTransactions: 1\nTotal: -5",
-   "a 1\nb 1\nc 1\nTransactions: 3\nTotal: 3",
-   "m 0\nTransactions: 2\nTotal: 0",
-   "a 20\nb 20\nTransactions: 8\nTotal: 40",
-   "x 7\ny 0\nz 0\nTransactions: 5\nTotal: 7"
+   "5 4 3 2 1\n30 20 10",
+   "7\n-4 -3 -2 -1",
+   "1 1 1\n-1 0\n6 5 4 3 2 1",
+   "5 5",
+   "6 7 8 9\n1 2 1",
+   "4 3 0 2 0 1 0"
   ]
  },
  {
-  "n": "F11",
-  "stage": "sync",
-  "kind": "exam10",
-  "title": "Workers and a shared order queue",
-  "q": "Orders wait in one shared queue. n worker threads take orders from it until it is empty; each order must be handled exactly once. Handling an order means adding quantity times price to the revenue of the product. When all workers have finished, print the products by revenue, highest first (equal revenue by name), then \"Orders handled: m\" and \"Revenue: r\".",
+  "n": "L4",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Remove Duplicates from ArrayList",
+  "q": "Write removeDuplicates(list). It returns a new list in which every value occurs once, in the order of its first occurrence.",
   "io": [
-   "n (workers) and m (orders), then m lines \"product quantity price\"",
-   "the report described above"
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the list without duplicates, one line per test case"
   ],
-  "start": "import java.util.*;\n\n// write your classes here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "Shared object: a Queue of orders, a Map for the revenue and a counter. The synchronized method next() returns queue.poll(). Each worker loops until next() gives null.",
-  "sol": "import java.util.*;\n\nclass Order {\n  String product;\n  int money;\n\n  Order(String product, int money) {\n    this.product = product;\n    this.money = money;\n  }\n}\n\nclass Desk {\n  Queue<Order> orders = new LinkedList<>();\n  Map<String, Integer> revenue = new TreeMap<>();\n  int handled = 0;\n\n  synchronized Order next() {\n    return orders.poll();\n  }\n\n  synchronized void handle(Order o) {\n    revenue.put(o.product, revenue.getOrDefault(o.product, 0) + o.money);\n    handled++;\n  }\n}\n\nclass Worker extends Thread {\n  Desk desk;\n\n  Worker(Desk desk) {\n    this.desk = desk;\n  }\n\n  public void run() {\n    Order o = desk.next();\n    while (o != null) {\n      desk.handle(o);\n      o = desk.next();\n    }\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), m = sc.nextInt();\n    Desk desk = new Desk();\n    for (int i = 0; i < m; i++) desk.orders.offer(new Order(sc.next(), sc.nextInt() * sc.nextInt()));\n    Worker[] w = new Worker[n];\n    for (int i = 0; i < n; i++) {\n      w[i] = new Worker(desk);\n      w[i].start();\n    }\n    for (Worker x : w) x.join();\n\n    List<Map.Entry<String, Integer>> list = new ArrayList<>(desk.revenue.entrySet());\n    Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {\n      public int compare(Map.Entry<String, Integer> a, Map.Entry<String, Integer> b) {\n        int c = Integer.compare(b.getValue(), a.getValue());\n        return c != 0 ? c : a.getKey().compareTo(b.getKey());\n      }\n    });\n    int total = 0;\n    for (Map.Entry<String, Integer> e : list) {\n      System.out.println(e.getKey() + \" \" + e.getValue());\n      total += e.getValue();\n    }\n    System.out.println(\"Orders handled: \" + desk.handled);\n    System.out.println(\"Revenue: \" + total);\n  }\n}",
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> removeDuplicates(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().removeDuplicates(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "A LinkedHashSet keeps each value once and remembers the order. Build one from the list, and build a new ArrayList from the set.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> removeDuplicates(ArrayList<Integer> list) {\n    Set<Integer> seen = new LinkedHashSet<>(list);\n    return new ArrayList<>(seen);\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().removeDuplicates(read(sc, sc.nextInt())));\n    }\n  }\n}",
   "inputs": [
-   "2 4\npen 10 5\nbag 1 900\npen 2 5\ncup 6 10",
-   "3 1\na 1 1",
-   "1 3\nc 1 5\nb 1 5\na 1 5",
-   "4 0",
-   "5 6\nx 1 1\ny 2 2\nx 3 3\ny 4 4\nz 5 5\nx 6 6",
-   "2 5\nm 10 10\nn 20 5\no 100 1\nm 1 1\nn 0 9"
-  ],
-  "need": [
-   [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
-   ]
+   "2\n6\n1 2 2 3 4 4\n5\n5 5 5 5 5",
+   "2\n3\n1 2 3\n7\n-1 -1 0 0 1 -1 0",
+   "3\n4\n1 2 1 2\n2\n100 100\n5\n9 8 9 8 7",
+   "1\n1\n0",
+   "2\n6\n300 200 300 100 200 300\n3\n3 2 1",
+   "1\n8\n-5 5 -5 5 1000 -1000 1000 0"
   ],
   "expected": [
-   "bag 900\ncup 60\npen 60\nOrders handled: 4\nRevenue: 1020",
-   "a 1\nOrders handled: 1\nRevenue: 1",
-   "a 5\nb 5\nc 5\nOrders handled: 3\nRevenue: 15",
-   "Orders handled: 0\nRevenue: 0",
-   "x 46\nz 25\ny 20\nOrders handled: 6\nRevenue: 91",
-   "m 101\nn 100\no 100\nOrders handled: 5\nRevenue: 301"
+   "1 2 3 4\n5",
+   "1 2 3\n-1 0 1",
+   "1 2\n100\n9 8 7",
+   "0",
+   "300 200 100\n3 2 1",
+   "-5 5 1000 -1000 0"
   ]
  },
  {
-  "n": "F12",
-  "stage": "sync",
-  "kind": "exam10",
-  "title": "Count words in parallel",
-  "q": "Each of n lines of text is counted by its own thread. All threads add to one shared map. A word is counted without regard to capital letters. Print the words by count, highest first (equal counts in alphabetical order), then \"Different words: d\" and \"Longest: w\" (the longest word; if there are several, the first in the alphabet).",
+  "n": "L5",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "ArrayList Sorting",
+  "q": "Write sortList(list). It returns the list sorted from small to large.",
   "io": [
-   "n, then n lines of text (words separated by one space)",
-   "the report described above"
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the sorted list, one line per test case"
   ],
-  "start": "import java.util.*;\n\n// write your classes here\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    // write your code here\n  }\n}",
-  "hint": "Read n with Integer.parseInt(sc.nextLine()). Split a line with split(\" \") and use toLowerCase(). The method that changes the map is synchronized.",
-  "sol": "import java.util.*;\n\nclass WordCount {\n  Map<String, Integer> count = new TreeMap<>();\n\n  synchronized void add(String w) {\n    count.put(w, count.getOrDefault(w, 0) + 1);\n  }\n}\n\nclass LineTask implements Runnable {\n  String line;\n  WordCount wc;\n\n  LineTask(String line, WordCount wc) {\n    this.line = line;\n    this.wc = wc;\n  }\n\n  public void run() {\n    for (String w : line.split(\" \")) wc.add(w.toLowerCase());\n  }\n}\n\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Scanner sc = new Scanner(System.in);\n    int n = Integer.parseInt(sc.nextLine());\n    WordCount wc = new WordCount();\n    Thread[] t = new Thread[n];\n    for (int i = 0; i < n; i++) {\n      t[i] = new Thread(new LineTask(sc.nextLine(), wc));\n      t[i].start();\n    }\n    for (Thread x : t) x.join();\n\n    String longest = \"\";\n    for (String w : wc.count.keySet()) if (w.length() > longest.length()) longest = w;\n    List<Map.Entry<String, Integer>> list = new ArrayList<>(wc.count.entrySet());\n    Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {\n      public int compare(Map.Entry<String, Integer> a, Map.Entry<String, Integer> b) {\n        int c = Integer.compare(b.getValue(), a.getValue());\n        return c != 0 ? c : a.getKey().compareTo(b.getKey());\n      }\n    });\n    for (Map.Entry<String, Integer> e : list) System.out.println(e.getKey() + \" \" + e.getValue());\n    System.out.println(\"Different words: \" + list.size());\n    System.out.println(\"Longest: \" + longest);\n  }\n}",
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> sortList(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().sortList(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Collections.sort(list) sorts the list itself and returns nothing. Then return list.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> sortList(ArrayList<Integer> list) {\n    Collections.sort(list);\n    return list;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().sortList(read(sc, sc.nextInt())));\n    }\n  }\n}",
   "inputs": [
-   "2\nJava is fun\nThreads make java fast",
-   "1\none",
-   "3\na b c\nc b a\nB",
-   "2\nThe cat the dog\nTHE bird",
-   "1\nsame Same SAME",
-   "4\nzebra apple\nmango\napple zebra mango\nApple kiwi"
+   "2\n5\n5 3 1 4 2\n3\n10 -1 5",
+   "2\n4\n9 8 7 6\n2\n0 0",
+   "3\n3\n-5 0 -10\n5\n100 50 200 10 0\n4\n1 1 1 1",
+   "1\n1\n3",
+   "2\n3\n1 2 3\n3\n3 2 1",
+   "1\n8\n10 9 100 -1 -10 1 0 99"
+  ],
+  "expected": [
+   "1 2 3 4 5\n-1 5 10",
+   "6 7 8 9\n0 0",
+   "-10 -5 0\n0 10 50 100 200\n1 1 1 1",
+   "3",
+   "1 2 3\n1 2 3",
+   "-10 -1 0 1 9 10 99 100"
+  ]
+ },
+ {
+  "n": "L6",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "ArrayList Intersection",
+  "q": "Write intersection(list1, list2). It returns the values that are in both lists, each value once, in the order in which they appear in list2.",
+  "io": [
+   "t test cases; each has n and n integers, then m and m integers (up to 10000 each)",
+   "the common values, one line per test case; an empty line if there are none"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> intersection(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().intersection(read(sc, sc.nextInt()), read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Put list1 in a HashSet, so that contains() is quick. Walk through list2 and add what is in the set to a LinkedHashSet: it drops repeats and keeps the order.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> intersection(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n    Set<Integer> first = new HashSet<>(list1);\n    Set<Integer> common = new LinkedHashSet<>();\n    for (int x : list2) {\n      if (first.contains(x)) common.add(x);\n    }\n    return new ArrayList<>(common);\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().intersection(read(sc, sc.nextInt()), read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n4\n1 2 2 1\n2\n2 2\n3\n4 9 5\n5\n9 4 9 8 4",
+   "2\n3\n1 2 3\n3\n4 5 6\n4\n1 2 3 4\n4\n4 3 2 1",
+   "3\n1\n1\n1\n1\n2\n10 20\n2\n30 40\n2\n5 5\n2\n5 5",
+   "1\n5\n500 400 300 200 100\n6\n100 300 100 500 300 700",
+   "2\n1\n-1\n2\n1 -1\n2\n0 0\n1\n0",
+   "1\n3\n1 2 3\n6\n3 3 2 2 1 1"
+  ],
+  "expected": [
+   "2\n9 4",
+   "4 3 2 1",
+   "1\n\n5",
+   "100 300 500",
+   "-1\n0",
+   "3 2 1"
+  ]
+ },
+ {
+  "n": "L7",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Merge Two ArrayLists",
+  "q": "Write mergeLists(list1, list2). It puts both lists together and returns the result sorted from small to large. Repeated values stay.",
+  "io": [
+   "t test cases; each has n and n integers, then m and m integers (up to 10000 each)",
+   "the sorted merged list, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> mergeLists(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().mergeLists(read(sc, sc.nextInt()), read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "list1.addAll(list2) appends the whole second list. Then sort and return.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> mergeLists(ArrayList<Integer> list1, ArrayList<Integer> list2) {\n    ArrayList<Integer> all = new ArrayList<>(list1);\n    all.addAll(list2);\n    Collections.sort(all);\n    return all;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().mergeLists(read(sc, sc.nextInt()), read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n3\n1 3 5\n3\n2 4 6\n2\n10 20\n2\n5 15",
+   "2\n1\n100\n1\n-100\n3\n0 0 0\n3\n1 1 1",
+   "3\n2\n-5 -10\n2\n-1 -2\n4\n1 2 3 4\n4\n4 3 2 1\n3\n5 5 5\n2\n5 5",
+   "1\n1\n2\n5\n5 4 3 2 1",
+   "2\n2\n9 1\n1\n5\n1\n0\n1\n0",
+   "1\n4\n100 -100 50 -50\n3\n75 0 -75"
+  ],
+  "expected": [
+   "1 2 3 4 5 6\n5 10 15 20",
+   "-100 100\n0 0 0 1 1 1",
+   "-10 -5 -2 -1\n1 1 2 2 3 3 4 4\n5 5 5 5 5",
+   "1 2 2 3 4 5",
+   "1 5 9\n0 0",
+   "-100 -75 -50 0 50 75 100"
+  ]
+ },
+ {
+  "n": "L8",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Find Second Largest Element in ArrayList",
+  "q": "Write secondLargest(list). It returns the second largest different value, or -1 if there is none, for example because all elements are equal.",
+  "io": [
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the second largest value or -1, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int secondLargest(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().secondLargest(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "A TreeSet removes repeats and sorts. If its size is below 2, return -1. Otherwise remove the largest with pollLast() and return last().",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int secondLargest(ArrayList<Integer> list) {\n    TreeSet<Integer> set = new TreeSet<>(list);\n    if (set.size() < 2) return -1;\n    set.pollLast();\n    return set.last();\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().secondLargest(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n5\n1 3 7 2 5\n4\n-10 -2 -30 -5",
+   "2\n3\n5 5 5\n4\n10 20 30 40",
+   "3\n3\n1 2 3\n5\n9 9 8 8 7\n4\n-5 -4 -3 -2",
+   "1\n1\n8",
+   "2\n2\n-7 -9\n3\n4 4 3",
+   "1\n6\n1000 1 1000 999 1000 2"
+  ],
+  "expected": [
+   "5\n-5",
+   "-1\n30",
+   "2\n8\n-3",
+   "-1",
+   "-9\n3",
+   "999"
+  ]
+ },
+ {
+  "n": "L9",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Rotate ArrayList by K Positions",
+  "q": "Write rotateList(list, k). It moves every element k places to the right; what falls off the end comes back at the front. k can be larger than the list.",
+  "io": [
+   "t test cases; each has n and k (0 to 10000), then n integers",
+   "the rotated list, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> rotateList(ArrayList<Integer> list, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), k = sc.nextInt();\n      print(new Solution().rotateList(read(sc, n), k));\n    }\n  }\n}",
+  "hint": "A rotation by n changes nothing, so first k = k % n. The element at position i moves to (i + k) % n. Read the other way round: position i of the result is list.get((i - k + n) % n). Ready-made: Collections.rotate(list, k).",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> rotateList(ArrayList<Integer> list, int k) {\n    int n = list.size();\n    k = k % n;\n    ArrayList<Integer> result = new ArrayList<>();\n    for (int i = 0; i < n; i++) {\n      result.add(list.get((i - k + n) % n));\n    }\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), k = sc.nextInt();\n      print(new Solution().rotateList(read(sc, n), k));\n    }\n  }\n}",
+  "inputs": [
+   "2\n5 2\n1 2 3 4 5\n3 1\n10 20 30",
+   "2\n1 0\n99\n4 4\n1 2 3 4",
+   "3\n3 5\n1 2 3\n2 0\n0 0\n6 3\n1 2 3 4 5 6",
+   "1\n1 10000\n5",
+   "2\n4 9999\n1 2 3 4\n5 4\n1 2 3 4 5",
+   "1\n7 15\n-1 -2 -3 -4 -5 -6 -7"
+  ],
+  "expected": [
+   "4 5 1 2 3\n30 10 20",
+   "99\n1 2 3 4",
+   "2 3 1\n0 0\n4 5 6 1 2 3",
+   "5",
+   "2 3 4 1\n2 3 4 5 1",
+   "-7 -1 -2 -3 -4 -5 -6"
+  ]
+ },
+ {
+  "n": "L10",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Pair Sum in ArrayList",
+  "q": "Write hasPairSum(list, target). It returns true if two elements at different positions add up to target, otherwise false.",
+  "io": [
+   "t test cases; each has n and target, then n integers (up to 10000)",
+   "true or false, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public boolean hasPairSum(ArrayList<Integer> list, int target) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), target = sc.nextInt();\n      System.out.println(new Solution().hasPairSum(read(sc, n), target));\n    }\n  }\n}",
+  "hint": "Keep the numbers you have already seen in a HashSet. For each x ask whether target - x was seen; only then add x, so that x is never paired with itself.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public boolean hasPairSum(ArrayList<Integer> list, int target) {\n    Set<Integer> seen = new HashSet<>();\n    for (int x : list) {\n      if (seen.contains(target - x)) return true;\n      seen.add(x);\n    }\n    return false;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), target = sc.nextInt();\n      System.out.println(new Solution().hasPairSum(read(sc, n), target));\n    }\n  }\n}",
+  "inputs": [
+   "2\n4 9\n2 7 11 15\n3 6\n3 2 4",
+   "2\n3 10\n1 2 3\n2 5\n5 5",
+   "3\n5 8\n1 2 3 4 5\n4 0\n-1 1 0 2\n3 -5\n-10 5 5",
+   "2\n2 10\n5 5\n2 10\n5 4",
+   "2\n3 6\n3 1 2\n2 -3\n-1 -2",
+   "1\n6 100\n99 2 3 50 4 5"
+  ],
+  "expected": [
+   "true\ntrue",
+   "false\nfalse",
+   "true\ntrue\ntrue",
+   "true\nfalse",
+   "false\ntrue",
+   "false"
+  ]
+ },
+ {
+  "n": "L11",
+  "stage": "L",
+  "kind": "exam5",
+  "title": "Find and Remove All Duplicates",
+  "q": "Write extractUnique(list). It returns a new list with every different value once; the order of the original list stays.",
+  "io": [
+   "t test cases; each has n, then n integers (up to 10000)",
+   "the different values, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> extractUnique(ArrayList<Integer> list) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().extractUnique(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "The same idea as Remove Duplicates. Another way to write it: a HashSet seen, and if (seen.add(x)) result.add(x); add() returns true only for a new value.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public ArrayList<Integer> extractUnique(ArrayList<Integer> list) {\n    Set<Integer> seen = new HashSet<>();\n    ArrayList<Integer> result = new ArrayList<>();\n    for (int x : list) {\n      if (seen.add(x)) result.add(x);\n    }\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static ArrayList<Integer> read(Scanner sc, int n) {\n    ArrayList<Integer> list = new ArrayList<>();\n    for (int i = 0; i < n; i++) list.add(sc.nextInt());\n    return list;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      print(new Solution().extractUnique(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n6\n1 2 2 3 4 4\n5\n5 5 5 5 5",
+   "2\n4\n-1 -1 0 0\n7\n10 10 20 30 30 30 40",
+   "3\n3\n1 2 3\n5\n1 1 1 2 2\n6\n9 8 9 8 7 6",
+   "1\n1\n-3",
+   "2\n5\n500 100 500 300 100\n2\n2 1",
+   "1\n7\n0 0 7 0 7 -7 0"
+  ],
+  "expected": [
+   "1 2 3 4\n5",
+   "-1 0\n10 20 30 40",
+   "1 2 3\n1 2\n9 8 7 6",
+   "-3",
+   "500 100 300\n2 1",
+   "0 7 -7"
+  ]
+ },
+ {
+  "n": "S1",
+  "stage": "S",
+  "kind": "exam10",
+  "title": "Longest Substring Without Repeating Characters",
+  "q": "Write lengthOfLongestSubstring(s). It returns the length of the longest piece of s in which no character occurs twice. Use a HashSet to keep the characters of the current piece.",
+  "io": [
+   "t, then t strings, one per line (up to 100000 characters)",
+   "the length, one line per string"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int lengthOfLongestSubstring(String s) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = Integer.parseInt(sc.nextLine().trim());\n    while (t-- > 0) {\n      System.out.println(new Solution().lengthOfLongestSubstring(sc.nextLine()));\n    }\n  }\n}",
+  "hint": "Sliding window: the set holds the characters from left to right. Take the next character; while it is already in the set, remove s.charAt(left) and do left++. Then add it. The answer is the largest size the set ever had.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int lengthOfLongestSubstring(String s) {\n    Set<Character> window = new HashSet<>();\n    int left = 0, best = 0;\n    for (int right = 0; right < s.length(); right++) {\n      while (window.contains(s.charAt(right))) {\n        window.remove(s.charAt(left));\n        left++;\n      }\n      window.add(s.charAt(right));\n      best = Math.max(best, window.size());\n    }\n    return best;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = Integer.parseInt(sc.nextLine().trim());\n    while (t-- > 0) {\n      System.out.println(new Solution().lengthOfLongestSubstring(sc.nextLine()));\n    }\n  }\n}",
+  "inputs": [
+   "2\nabcabcbb\nbbbbb",
+   "2\npwwkew\nabcdefg",
+   "3\na\nabcdefghijklmnopqrstuvwxyz\ndvdf",
+   "2\nabba\ntmmzuxt",
+   "1\na b c a b",
+   "2\naab\nAaBbA"
+  ],
+  "expected": [
+   "3\n1",
+   "3\n7",
+   "1\n26\n3",
+   "2\n5",
+   "3",
+   "2\n4"
+  ]
+ },
+ {
+  "n": "S2",
+  "stage": "S",
+  "kind": "exam5",
+  "title": "Happy Number",
+  "q": "Take a number and replace it by the sum of the squares of its digits, again and again. If this reaches 1, the number is happy; otherwise it runs in a circle for ever. Write isHappy(n). Use a HashSet to notice the circle.",
+  "io": [
+   "t, then t numbers",
+   "true or false, one line per number"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public boolean isHappy(int n) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().isHappy(sc.nextInt()));\n    }\n  }\n}",
+  "hint": "Loop while n is not 1. If seen.add(n) gives false, you have been here before: return false. The digits: n % 10 is the last one, n / 10 removes it.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public boolean isHappy(int n) {\n    Set<Integer> seen = new HashSet<>();\n    while (n != 1) {\n      if (!seen.add(n)) return false;\n      int sum = 0;\n      while (n > 0) {\n        int digit = n % 10;\n        sum += digit * digit;\n        n = n / 10;\n      }\n      n = sum;\n    }\n    return true;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().isHappy(sc.nextInt()));\n    }\n  }\n}",
+  "inputs": [
+   "2\n19\n2",
+   "2\n7\n1",
+   "3\n100\n4\n20",
+   "2\n2147483647\n1111111",
+   "3\n10\n11\n13",
+   "2\n986543210\n89"
+  ],
+  "expected": [
+   "true\nfalse",
+   "true\ntrue",
+   "true\nfalse\nfalse",
+   "false\ntrue",
+   "true\nfalse\ntrue",
+   "true\nfalse"
+  ]
+ },
+ {
+  "n": "S3",
+  "stage": "S",
+  "kind": "exam5",
+  "title": "Intersection of Three Sorted Arrays",
+  "q": "Three arrays are sorted and have no repeats. Write arraysIntersection(arr1, arr2, arr3). It returns the numbers that are in all three, sorted. Use a HashSet for the lookups.",
+  "io": [
+   "t test cases; each has three arrays, each as n and n integers",
+   "the common numbers, one line per test case, or (empty)"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int[] arraysIntersection(int[] arr1, int[] arr2, int[] arr3) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int[] r = new Solution().arraysIntersection(read(sc, sc.nextInt()), read(sc, sc.nextInt()), read(sc, sc.nextInt()));\n      if (r.length == 0) System.out.println(\"(empty)\");\n      else print(r);\n    }\n  }\n}",
+  "hint": "Put arr2 and arr3 in two sets. Walk through arr1, which is already sorted, and keep what both sets contain. Collect in a list first, because you do not know the length; then copy it into an int[].",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int[] arraysIntersection(int[] arr1, int[] arr2, int[] arr3) {\n    Set<Integer> set2 = new HashSet<>(), set3 = new HashSet<>();\n    for (int x : arr2) set2.add(x);\n    for (int x : arr3) set3.add(x);\n    List<Integer> common = new ArrayList<>();\n    for (int x : arr1) {\n      if (set2.contains(x) && set3.contains(x)) common.add(x);\n    }\n    int[] result = new int[common.size()];\n    for (int i = 0; i < result.length; i++) result[i] = common.get(i);\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int[] r = new Solution().arraysIntersection(read(sc, sc.nextInt()), read(sc, sc.nextInt()), read(sc, sc.nextInt()));\n      if (r.length == 0) System.out.println(\"(empty)\");\n      else print(r);\n    }\n  }\n}",
+  "inputs": [
+   "2\n3\n1 2 3\n3\n2 3 4\n3\n2 3 5\n4\n1 2 3 4\n3\n2 3 4\n3\n2 3 4",
+   "2\n3\n1 5 9\n3\n2 5 9\n3\n5 9 10\n2\n1 2\n2\n1 2\n2\n3 4",
+   "3\n1\n1\n1\n1\n1\n1\n3\n1 2 3\n3\n1 2 3\n3\n1 2 3\n2\n1 4\n2\n2 4\n2\n4 5",
+   "1\n1\n2000\n3\n1 1999 2000\n2\n5 2000",
+   "2\n2\n1 2\n2\n2 3\n2\n1 3\n1\n7\n1\n8\n1\n9",
+   "1\n6\n10 20 30 40 50 60\n5\n5 20 40 60 80\n4\n20 30 60 90"
+  ],
+  "expected": [
+   "2 3\n2 3 4",
+   "5 9\n(empty)",
+   "1\n1 2 3\n4",
+   "2000",
+   "(empty)\n(empty)",
+   "20 60"
+  ]
+ },
+ {
+  "n": "S4",
+  "stage": "S",
+  "kind": "exam5",
+  "title": "First Missing Positive",
+  "q": "Write firstMissingPositive(nums). It returns the smallest positive whole number (1, 2, 3, ...) that is not in the array. Use a HashSet.",
+  "io": [
+   "t test cases; each has n, then n integers (up to 100000, can be negative)",
+   "the missing number, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int firstMissingPositive(int[] nums) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().firstMissingPositive(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Put all numbers in a HashSet. Then start with i = 1 and count up while the set contains i.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int firstMissingPositive(int[] nums) {\n    Set<Integer> set = new HashSet<>();\n    for (int x : nums) set.add(x);\n    int i = 1;\n    while (set.contains(i)) i++;\n    return i;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().firstMissingPositive(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n3\n1 2 0\n4\n3 4 -1 1",
+   "2\n5\n7 8 9 11 12\n4\n1 2 3 4",
+   "3\n1\n0\n2\n1 1000\n3\n-1 -2 -3",
+   "2\n1\n1\n1\n2",
+   "1\n6\n2147483647 -2147483648 1 2 2 4",
+   "1\n8\n5 1 4 2 3 3 7 6"
+  ],
+  "expected": [
+   "3\n2",
+   "1\n5",
+   "1\n2\n1",
+   "2\n1",
+   "3",
+   "8"
+  ]
+ },
+ {
+  "n": "S5",
+  "stage": "S",
+  "kind": "exam5",
+  "title": "Distinct Prime Factors",
+  "q": "All numbers of the array are multiplied. Write distinctPrimeFactors(nums). It returns how many different prime numbers divide that product. Use a TreeSet.",
+  "io": [
+   "t test cases; each has n, then n integers from 1 to 1000 (n up to 10000)",
+   "the number of different primes, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int distinctPrimeFactors(int[] nums) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().distinctPrimeFactors(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Never compute the product, it is far too large. The primes of the product are the primes of the single numbers. For each x: for p = 2, 3, ... while p * p <= x, divide x by p as long as it goes and add p. If x > 1 is left at the end, x itself is prime.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int distinctPrimeFactors(int[] nums) {\n    Set<Integer> primes = new TreeSet<>();\n    for (int x : nums) {\n      for (int p = 2; p * p <= x; p++) {\n        while (x % p == 0) {\n          primes.add(p);\n          x = x / p;\n        }\n      }\n      if (x > 1) primes.add(x);\n    }\n    return primes.size();\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().distinctPrimeFactors(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n6\n2 4 3 7 10 6\n4\n2 4 8 16",
+   "2\n3\n2 3 5\n2\n10 15",
+   "3\n1\n7\n2\n13 17\n3\n2 3 5",
+   "2\n1\n1\n3\n1 1 1",
+   "1\n5\n997 991 1000 999 961",
+   "2\n2\n30 77\n2\n25 49"
   ],
   "need": [
    [
-    "\\.start\\s*\\(",
-    "Start real threads with start()."
-   ],
-   [
-    "\\.join\\s*\\(",
-    "Wait for the threads with join()."
-   ],
-   [
-    "\\bsynchronized\\b",
-    "Protect the shared data with synchronized."
+    "TreeSet",
+    "The question asks for a TreeSet."
    ]
   ],
   "expected": [
-   "java 2\nfast 1\nfun 1\nis 1\nmake 1\nthreads 1\nDifferent words: 6\nLongest: threads",
-   "one 1\nDifferent words: 1\nLongest: one",
-   "b 3\na 2\nc 2\nDifferent words: 3\nLongest: a",
-   "the 3\nbird 1\ncat 1\ndog 1\nDifferent words: 4\nLongest: bird",
-   "same 3\nDifferent words: 1\nLongest: same",
-   "apple 3\nmango 2\nzebra 2\nkiwi 1\nDifferent words: 4\nLongest: apple"
+   "4\n1",
+   "3\n3",
+   "1\n2\n3",
+   "0\n0",
+   "7",
+   "5\n2"
+  ]
+ },
+ {
+  "n": "S6",
+  "stage": "S",
+  "kind": "exam5",
+  "title": "Keyboard Row",
+  "q": "The letters of a keyboard are in three rows: qwertyuiop, asdfghjkl and zxcvbnm. Write findWords(words). It returns the words that can be typed with the letters of one row only. Capital letters count like small ones. Use a HashSet.",
+  "io": [
+   "t test cases; each has n, then n words",
+   "the words that fit, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public String[] findWords(String[] words) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      String[] words = new String[sc.nextInt()];\n      for (int i = 0; i < words.length; i++) words[i] = sc.next();\n      System.out.println(String.join(\" \", new Solution().findWords(words)));\n    }\n  }\n}",
+  "hint": "For a word, put its small letters in a set. It fits if the set of one row contains them all: row.containsAll(letters). Keep the word as it was given, with its capitals.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public String[] findWords(String[] words) {\n    String[] rows = { \"qwertyuiop\", \"asdfghjkl\", \"zxcvbnm\" };\n    List<String> result = new ArrayList<>();\n    for (String word : words) {\n      Set<Character> letters = new HashSet<>();\n      for (char ch : word.toLowerCase().toCharArray()) letters.add(ch);\n      for (String r : rows) {\n        Set<Character> row = new HashSet<>();\n        for (char ch : r.toCharArray()) row.add(ch);\n        if (row.containsAll(letters)) result.add(word);\n      }\n    }\n    return result.toArray(new String[0]);\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      String[] words = new String[sc.nextInt()];\n      for (int i = 0; i < words.length; i++) words[i] = sc.next();\n      System.out.println(String.join(\" \", new Solution().findWords(words)));\n    }\n  }\n}",
+  "inputs": [
+   "2\n4\nHello Alaska Dad Peace\n2\nomk test",
+   "2\n3\nadsfj qwer zxcv\n3\nA a B",
+   "3\n1\nqwertyuiop\n2\nasdfghjkl zxcvbnm\n3\ntypewriter hello world",
+   "1\n4\nZoo mmm Pop LaSt",
+   "2\n2\nqaz wsx\n1\nTRUE",
+   "1\n5\nflask glass salad jazz quiet"
+  ],
+  "need": [
+   [
+    "HashSet",
+    "The question asks for a HashSet."
+   ]
+  ],
+  "expected": [
+   "Alaska Dad",
+   "adsfj qwer zxcv\nA a B",
+   "qwertyuiop\nasdfghjkl zxcvbnm\ntypewriter",
+   "mmm Pop",
+   "TRUE",
+   "flask glass salad quiet"
+  ]
+ },
+ {
+  "n": "S7",
+  "stage": "S",
+  "kind": "exam10",
+  "title": "Maximum Consecutive Set Length",
+  "q": "Write longestConsecutive(nums). It returns the length of the longest run of consecutive numbers (like 4, 5, 6, 7) that can be formed from the array, in any order. It has to be quick: do not sort.",
+  "io": [
+   "t test cases; each has n, then n integers (n from 0 to 100000)",
+   "the length, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int longestConsecutive(int[] nums) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().longestConsecutive(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "hint": "Put everything in a HashSet. A run starts at x only if x - 1 is not in the set. From each start count up while the next number is in the set, and keep the longest.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int longestConsecutive(int[] nums) {\n    Set<Integer> set = new HashSet<>();\n    for (int x : nums) set.add(x);\n    int best = 0;\n    for (int x : set) {\n      if (set.contains(x - 1)) continue;\n      int length = 1;\n      while (set.contains(x + length)) length++;\n      best = Math.max(best, length);\n    }\n    return best;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      System.out.println(new Solution().longestConsecutive(read(sc, sc.nextInt())));\n    }\n  }\n}",
+  "inputs": [
+   "2\n6\n100 4 200 1 3 2\n10\n0 3 7 2 5 8 4 6 0 1",
+   "2\n5\n1 2 3 4 5\n4\n-1 0 1 2",
+   "3\n6\n5 6 7 8 9 10\n7\n1 2 0 1 2 1 2\n1\n10",
+   "2\n0\n2\n5 5",
+   "1\n8\n-3 -1 -2 10 11 12 13 -5",
+   "1\n9\n1000000000 -1000000000 1 3 5 7 9 8 999999999"
+  ],
+  "expected": [
+   "4\n9",
+   "5\n4",
+   "6\n3\n1",
+   "0\n1",
+   "4",
+   "3"
+  ]
+ },
+ {
+  "n": "S8",
+  "stage": "S",
+  "kind": "exam5",
+  "title": "Find All Disappeared Numbers",
+  "q": "An array of n numbers holds only values from 1 to n. Write findDisappearedNumbers(nums). It returns all numbers from 1 to n that are missing, from small to large.",
+  "io": [
+   "t test cases; each has n, then n integers from 1 to n (n up to 100000)",
+   "the missing numbers, one line per test case, or (empty)"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public List<Integer> findDisappearedNumbers(int[] nums) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      List<Integer> r = new Solution().findDisappearedNumbers(read(sc, sc.nextInt()));\n      if (r.isEmpty()) System.out.println(\"(empty)\");\n      else print(r);\n    }\n  }\n}",
+  "hint": "Put the array in a HashSet. Then go from 1 to nums.length and collect every number the set does not contain.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public List<Integer> findDisappearedNumbers(int[] nums) {\n    Set<Integer> set = new HashSet<>();\n    for (int x : nums) set.add(x);\n    List<Integer> missing = new ArrayList<>();\n    for (int i = 1; i <= nums.length; i++) {\n      if (!set.contains(i)) missing.add(i);\n    }\n    return missing;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      List<Integer> r = new Solution().findDisappearedNumbers(read(sc, sc.nextInt()));\n      if (r.isEmpty()) System.out.println(\"(empty)\");\n      else print(r);\n    }\n  }\n}",
+  "inputs": [
+   "2\n8\n4 3 2 7 8 2 3 1\n2\n1 1",
+   "2\n3\n1 2 3\n3\n3 2 1",
+   "3\n4\n1 1 1 1\n5\n1 2 3 4 5\n3\n1 2 3",
+   "2\n1\n1\n2\n2 2",
+   "1\n6\n6 6 6 1 1 1",
+   "1\n10\n10 9 8 8 6 5 5 3 2 2"
+  ],
+  "expected": [
+   "5 6\n2",
+   "(empty)\n(empty)",
+   "2 3 4\n(empty)\n(empty)",
+   "(empty)\n1",
+   "2 3 4 5",
+   "1 4 7"
+  ]
+ },
+ {
+  "n": "S9",
+  "stage": "S",
+  "kind": "exam10",
+  "title": "Sort by Frequency (TreeSet)",
+  "q": "Write frequencySort(words). It returns the different words, the most frequent first; equally frequent words in alphabetical order. Use a TreeSet with your own Comparator.",
+  "io": [
+   "t test cases; each has n, then n words in small letters (n up to 10000)",
+   "the words in that order, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public List<String> frequencySort(String[] words) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      String[] words = new String[sc.nextInt()];\n      for (int i = 0; i < words.length; i++) words[i] = sc.next();\n      print(new Solution().frequencySort(words));\n    }\n  }\n}",
+  "hint": "First count with a HashMap. Then create new TreeSet<>(comparator) and add all keys. The comparator compares count.get(b) with count.get(a); if they are equal, a.compareTo(b).",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public List<String> frequencySort(String[] words) {\n    Map<String, Integer> count = new HashMap<>();\n    for (String w : words) count.put(w, count.getOrDefault(w, 0) + 1);\n    TreeSet<String> sorted = new TreeSet<>(new Comparator<String>() {\n      public int compare(String a, String b) {\n        int c = Integer.compare(count.get(b), count.get(a));\n        if (c != 0) return c;\n        return a.compareTo(b);\n      }\n    });\n    sorted.addAll(count.keySet());\n    return new ArrayList<>(sorted);\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      String[] words = new String[sc.nextInt()];\n      for (int i = 0; i < words.length; i++) words[i] = sc.next();\n      print(new Solution().frequencySort(words));\n    }\n  }\n}",
+  "inputs": [
+   "2\n6\napple banana apple cherry banana apple\n3\na a a",
+   "2\n4\nb a b a\n4\nz y x w",
+   "3\n2\nhello world\n5\nc b a c b\n5\ndog cat dog cat dog",
+   "1\n1\nsolo",
+   "1\n9\nd d c c b b a a a",
+   "2\n3\nab a b\n6\nz z z y y x"
+  ],
+  "need": [
+   [
+    "TreeSet",
+    "The question asks for a TreeSet."
+   ]
+  ],
+  "expected": [
+   "apple banana cherry\na",
+   "a b\nw x y z",
+   "hello world\nb c a\ndog cat",
+   "solo",
+   "a b c d",
+   "a ab b\nz y x"
+  ]
+ },
+ {
+  "n": "S10",
+  "stage": "S",
+  "kind": "exam10",
+  "title": "Union and Intersection of Multiple Sets",
+  "q": "Write unionAndIntersection(arrays). It returns one list: first the union (all numbers that are in any array), then the intersection (the numbers that are in every array). Both parts are sorted and without repeats.",
+  "io": [
+   "t test cases; each has m, then m arrays, each as n and n integers",
+   "union and intersection in one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public List<Integer> unionAndIntersection(int[][] arrays) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int[][] arrays = new int[sc.nextInt()][];\n      for (int i = 0; i < arrays.length; i++) arrays[i] = read(sc, sc.nextInt());\n      print(new Solution().unionAndIntersection(arrays));\n    }\n  }\n}",
+  "hint": "Two TreeSets. For each array build a set of its numbers: union.addAll(current). The first array starts the intersection, every further one does common.retainAll(current). At the end add both to one list.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public List<Integer> unionAndIntersection(int[][] arrays) {\n    Set<Integer> union = new TreeSet<>(), common = new TreeSet<>();\n    for (int i = 0; i < arrays.length; i++) {\n      Set<Integer> current = new TreeSet<>();\n      for (int x : arrays[i]) current.add(x);\n      union.addAll(current);\n      if (i == 0) common.addAll(current);\n      else common.retainAll(current);\n    }\n    List<Integer> result = new ArrayList<>(union);\n    result.addAll(common);\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(List<?> list) {\n    StringBuilder sb = new StringBuilder();\n    for (Object x : list) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int[][] arrays = new int[sc.nextInt()][];\n      for (int i = 0; i < arrays.length; i++) arrays[i] = read(sc, sc.nextInt());\n      print(new Solution().unionAndIntersection(arrays));\n    }\n  }\n}",
+  "inputs": [
+   "2\n3\n3\n3 1 2\n3\n2 3 4\n3\n3 2 5\n2\n2\n1 2\n2\n2 3",
+   "2\n1\n3\n1 1 1\n2\n2\n1 2\n2\n3 4",
+   "2\n3\n1\n5\n1\n5\n1\n5\n2\n2\n1 2\n2\n3 4",
+   "1\n3\n2\n9 8\n0\n2\n8 9",
+   "1\n2\n4\n1000 1 1000 1\n3\n1 500 1000",
+   "1\n4\n3\n7 6 5\n3\n6 5 4\n3\n5 4 3\n2\n5 9"
+  ],
+  "expected": [
+   "1 2 3 4 5 2 3\n1 2 3 2",
+   "1 1\n1 2 3 4",
+   "5 5\n1 2 3 4",
+   "8 9",
+   "1 500 1000 1 1000",
+   "3 4 5 6 7 9 5"
+  ]
+ },
+ {
+  "n": "M1",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Find the First Non-Repeated Character",
+  "q": "Write firstNonRepeatedChar(s). It returns the first character that occurs only once in s. If every character repeats, return the null character '\\0'.",
+  "io": [
+   "one line of text (up to 10000 characters)",
+   "the character, or null"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public char firstNonRepeatedChar(String s) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    char ch = new Solution().firstNonRepeatedChar(sc.nextLine());\n    System.out.println(ch == 0 ? \"null\" : String.valueOf(ch));\n  }\n}",
+  "hint": "Count every character in a LinkedHashMap, which keeps the order. Walk through its keys; the first one with count 1 is the answer. After the loop: return '\\0'.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public char firstNonRepeatedChar(String s) {\n    Map<Character, Integer> count = new LinkedHashMap<>();\n    for (char ch : s.toCharArray()) {\n      count.put(ch, count.getOrDefault(ch, 0) + 1);\n    }\n    for (char ch : count.keySet()) {\n      if (count.get(ch) == 1) return ch;\n    }\n    return '\\0';\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    char ch = new Solution().firstNonRepeatedChar(sc.nextLine());\n    System.out.println(ch == 0 ? \"null\" : String.valueOf(ch));\n  }\n}",
+  "inputs": [
+   "swiss",
+   "aabb",
+   "programming",
+   "z",
+   "a1b1a2b",
+   "Level level"
+  ],
+  "expected": [
+   "w",
+   "null",
+   "p",
+   "z",
+   "2",
+   "L"
+  ]
+ },
+ {
+  "n": "M2",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Find all pairs with K difference",
+  "q": "The numbers of the array are all different. Write getPairsCount(arr, n, k). It returns how many pairs have the difference k.",
+  "io": [
+   "t test cases; each has n and k, then n different integers (n up to 100000)",
+   "the number of pairs, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static int getPairsCount(int arr[], int n, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), k = sc.nextInt();\n      System.out.println(Result.getPairsCount(read(sc, n), n, k));\n    }\n  }\n}",
+  "hint": "Put all numbers in a HashSet. For each x ask whether x + k is in the set too. Asking only for x + k, not x - k, counts every pair once.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static int getPairsCount(int arr[], int n, int k) {\n    Set<Integer> set = new HashSet<>();\n    for (int x : arr) set.add(x);\n    int pairs = 0;\n    for (int x : arr) {\n      if (set.contains(x + k)) pairs++;\n    }\n    return pairs;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), k = sc.nextInt();\n      System.out.println(Result.getPairsCount(read(sc, n), n, k));\n    }\n  }\n}",
+  "inputs": [
+   "3\n10 7\n1 2 3 4 5 6 7 8 9 10\n5 4\n4 2 3 1 10\n6 27\n10 15 38 22 11 36",
+   "1\n1 5\n5",
+   "2\n4 1\n4 3 2 1\n3 100\n-50 50 0",
+   "1\n5 100000000\n1 2 3 4 5",
+   "2\n6 2\n1 3 5 7 9 11\n4 3\n-3 0 3 6",
+   "1\n8 10\n30 10 20 0 -10 5 15 -5"
+  ],
+  "expected": [
+   "3\n0\n1",
+   "0",
+   "3\n1",
+   "0",
+   "5\n3",
+   "6"
+  ]
+ },
+ {
+  "n": "M3",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Find out the winner",
+  "q": "Each word in the array is one vote. Write inspectStrings(words). It returns the word with the most votes. If several have the most, return the one that comes last in the alphabet.",
+  "io": [
+   "n, then n words, one per line (n up to 100000)",
+   "the winner"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static String inspectStrings(String[] words) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    String[] words = new String[sc.nextInt()];\n    for (int i = 0; i < words.length; i++) words[i] = sc.next();\n    System.out.println(Result.inspectStrings(words));\n  }\n}",
+  "hint": "Count in a HashMap. Walk through the entries and keep the best: take the new one if its count is higher, or if the count is equal and word.compareTo(best) > 0.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static String inspectStrings(String[] words) {\n    Map<String, Integer> votes = new HashMap<>();\n    for (String w : words) votes.put(w, votes.getOrDefault(w, 0) + 1);\n    String best = \"\";\n    int most = 0;\n    for (Map.Entry<String, Integer> e : votes.entrySet()) {\n      int v = e.getValue();\n      if (v > most || (v == most && e.getKey().compareTo(best) > 0)) {\n        best = e.getKey();\n        most = v;\n      }\n    }\n    return best;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    String[] words = new String[sc.nextInt()];\n    for (int i = 0; i < words.length; i++) words[i] = sc.next();\n    System.out.println(Result.inspectStrings(words));\n  }\n}",
+  "inputs": [
+   "6\nAmit\nGirdhar\nAmit\nGirdhar\nGirdhar\nAmit",
+   "7\nAmit\nGirdhar\nAmit\nGirdhar\nGirdhar\nAmit\nAmit",
+   "1\nzoya",
+   "4\nd\nc\nb\na",
+   "7\nravi\nasha\nravi\nasha\nom\nom\nom",
+   "6\nab\nabc\nab\nabc\na\na"
+  ],
+  "expected": [
+   "Girdhar",
+   "Amit",
+   "zoya",
+   "d",
+   "om",
+   "abc"
+  ]
+ },
+ {
+  "n": "M4",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Count frequency of each character",
+  "q": "Write countFrequency(str). It prints every different character followed by how often it occurs, separated by spaces, in the order in which the characters first appear.",
+  "io": [
+   "one word in small letters (up to 100000)",
+   "for helloworld: h1 e1 l3 o2 w1 r1 d1"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static void countFrequency(String str) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    Result.countFrequency(sc.next());\n  }\n}",
+  "hint": "A LinkedHashMap keeps the order of first appearance. The method is void: print inside it with System.out.print(key + \"\" + value + \" \"). Without the \"\" Java would add the char and the number.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static void countFrequency(String str) {\n    Map<Character, Integer> count = new LinkedHashMap<>();\n    for (char ch : str.toCharArray()) {\n      count.put(ch, count.getOrDefault(ch, 0) + 1);\n    }\n    for (Map.Entry<Character, Integer> e : count.entrySet()) {\n      System.out.print(e.getKey() + \"\" + e.getValue() + \" \");\n    }\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    Result.countFrequency(sc.next());\n  }\n}",
+  "inputs": [
+   "codequotient",
+   "helloworld",
+   "a",
+   "zzzyyx",
+   "abcabcabcabc",
+   "mississippi"
+  ],
+  "expected": [
+   "c1 o2 d1 e2 q1 u1 t2 i1 n1",
+   "h1 e1 l3 o2 w1 r1 d1",
+   "a1",
+   "z3 y2 x1",
+   "a4 b4 c4",
+   "m1 i4 s4 p2"
+  ]
+ },
+ {
+  "n": "M5",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Kth distinct element",
+  "q": "Here a distinct element is one that occurs exactly once in the array. Write kthDistinctElement(arr, N, K). It returns the K-th distinct element from left to right, or 0 if there are fewer than K.",
+  "io": [
+   "t test cases; each has N, then N integers (up to 100000), then K",
+   "the element or 0, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static int kthDistinctElement(int arr[], int N, int K) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      int[] arr = read(sc, n);\n      System.out.println(Result.kthDistinctElement(arr, n, sc.nextInt()));\n    }\n  }\n}",
+  "hint": "Two passes. First count everything in a HashMap. Then walk through the array again; each element with count 1 lowers K by one, and when K reaches 0 you have it.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static int kthDistinctElement(int arr[], int N, int K) {\n    Map<Integer, Integer> count = new HashMap<>();\n    for (int x : arr) count.put(x, count.getOrDefault(x, 0) + 1);\n    for (int x : arr) {\n      if (count.get(x) == 1) {\n        K--;\n        if (K == 0) return x;\n      }\n    }\n    return 0;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      int[] arr = read(sc, n);\n      System.out.println(Result.kthDistinctElement(arr, n, sc.nextInt()));\n    }\n  }\n}",
+  "inputs": [
+   "3\n6\n6 11 4 11 9 4\n2\n5\n7 6 7 3 6\n1\n6\n8 5 3 5 5 5\n4",
+   "1\n1\n5\n1",
+   "2\n4\n2 2 3 3\n1\n4\n4 3 2 1\n4",
+   "2\n3\n9 9 9\n3\n3\n9 8 9\n1",
+   "1\n7\n1 2 3 1 2 4 5\n2",
+   "2\n5\n100000 1 100000 2 3\n3\n2\n1 2\n2"
+  ],
+  "expected": [
+   "9\n3\n0",
+   "5",
+   "0\n1",
+   "0\n8",
+   "4",
+   "3\n2"
+  ]
+ },
+ {
+  "n": "M6",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Maximum Frequency in a sequence",
+  "q": "Write maxFrequency(A, n). It returns the number that occurs most often. If several do, return the smallest of them.",
+  "io": [
+   "t test cases; each has n, then n integers from 0 to 1000 (n up to 100000)",
+   "the number, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static int maxFrequency(int A[], int n) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      System.out.println(Result.maxFrequency(read(sc, n), n));\n    }\n  }\n}",
+  "hint": "Count in a TreeMap: its keys come from small to large. Keep the best with > (not >=), then the smaller number wins a tie.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static int maxFrequency(int A[], int n) {\n    Map<Integer, Integer> count = new TreeMap<>();\n    for (int x : A) count.put(x, count.getOrDefault(x, 0) + 1);\n    int best = 0, most = 0;\n    for (Map.Entry<Integer, Integer> e : count.entrySet()) {\n      if (e.getValue() > most) {\n        best = e.getKey();\n        most = e.getValue();\n      }\n    }\n    return best;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      System.out.println(Result.maxFrequency(read(sc, n), n));\n    }\n  }\n}",
+  "inputs": [
+   "3\n7\n2 4 5 2 3 2 4\n6\n1 2 1 1 2 1\n10\n1 1 1 1 1 1 1 1 1 1",
+   "2\n4\n5 5 1 1\n1\n0",
+   "1\n5\n9 8 7 6 5",
+   "1\n8\n1000 1000 999 999 3 3 4 4",
+   "2\n3\n0 1 1\n3\n0 0 1",
+   "1\n9\n10 20 30 20 10 30 30 40 10"
+  ],
+  "expected": [
+   "2\n1\n1",
+   "1\n0",
+   "5",
+   "3",
+   "1\n0",
+   "10"
+  ]
+ },
+ {
+  "n": "M7",
+  "stage": "M",
+  "kind": "exam5",
+  "title": "Pair with the given sum",
+  "q": "The array is sorted. Write pairSum(arr, n, k). It returns true if two elements at different positions add up to k, otherwise false.",
+  "io": [
+   "t test cases; each has n, then n integers (n up to 100000), then k",
+   "Found or Not Found, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static boolean pairSum(int arr[], int n, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      int[] arr = read(sc, n);\n      System.out.println(Result.pairSum(arr, n, sc.nextInt()) ? \"Found\" : \"Not Found\");\n    }\n  }\n}",
+  "hint": "The HashSet way: for each x, was k - x seen before? Or use that the array is sorted: one index at each end; if the sum is too small move the left one, if it is too large move the right one.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static boolean pairSum(int arr[], int n, int k) {\n    int left = 0, right = n - 1;\n    while (left < right) {\n      int sum = arr[left] + arr[right];\n      if (sum == k) return true;\n      if (sum < k) left++;\n      else right--;\n    }\n    return false;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      int[] arr = read(sc, n);\n      System.out.println(Result.pairSum(arr, n, sc.nextInt()) ? \"Found\" : \"Not Found\");\n    }\n  }\n}",
+  "inputs": [
+   "2\n5\n1 3 4 6 7\n9\n6\n-3 -1 4 5 7 12\n7",
+   "2\n1\n5\n10\n2\n5 5\n10",
+   "2\n4\n1 2 3 4\n8\n4\n1 2 3 4\n7",
+   "1\n5\n-1000000000 -5 0 5 1000000000\n0",
+   "2\n3\n1 4 9\n8\n3\n-9 -4 -1\n-5",
+   "1\n8\n1 1 2 3 5 8 13 21\n34"
+  ],
+  "expected": [
+   "Found\nNot Found",
+   "Not Found\nFound",
+   "Not Found\nFound",
+   "Found",
+   "Not Found\nFound",
+   "Found"
+  ]
+ },
+ {
+  "n": "M8",
+  "stage": "M",
+  "kind": "exam10",
+  "title": "Array Pair Sum Divisibility Problem",
+  "q": "The array has an even number of elements. Write isArrayDivisibleInPairs(a, n, k). It returns 1 if all elements can be put into pairs so that the sum of every pair is divisible by k, otherwise 0.",
+  "io": [
+   "n, then n integers (up to 100000), then k",
+   "1 or 0"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static int isArrayDivisibleInPairs(int a[], int n, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    int[] a = read(sc, n);\n    System.out.println(Result.isArrayDivisibleInPairs(a, n, sc.nextInt()));\n  }\n}",
+  "hint": "Only the remainders x % k matter. Remainder r needs a partner with remainder k - r, so both must occur equally often. Remainder 0 pairs with itself, and so does k / 2: those must occur an even number of times. Count the remainders in a HashMap. Compare counts with equals, not ==.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static int isArrayDivisibleInPairs(int a[], int n, int k) {\n    Map<Integer, Integer> count = new HashMap<>();\n    for (int x : a) {\n      int r = x % k;\n      count.put(r, count.getOrDefault(r, 0) + 1);\n    }\n    for (int r : count.keySet()) {\n      int c = count.get(r);\n      if (r == 0 || 2 * r == k) {\n        if (c % 2 != 0) return 0;\n      } else {\n        int partner = count.getOrDefault(k - r, 0);\n        if (c != partner) return 0;\n      }\n    }\n    return 1;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    int[] a = read(sc, n);\n    System.out.println(Result.isArrayDivisibleInPairs(a, n, sc.nextInt()));\n  }\n}",
+  "inputs": [
+   "4\n8 4 5 7\n4",
+   "4\n1 2 3 4\n7",
+   "2\n3 3\n6",
+   "6\n9 7 5 3 1 1\n6",
+   "4\n2 2 2 4\n4",
+   "2\n5 8\n1"
+  ],
+  "expected": [
+   "1",
+   "0",
+   "1",
+   "0",
+   "0",
+   "1"
+  ]
+ },
+ {
+  "n": "M9",
+  "stage": "M",
+  "kind": "exam10",
+  "title": "Largest subarray with 0 (ZERO) sum",
+  "q": "Write largSubArray(ar, n). It returns the length of the longest run of neighbouring elements whose sum is 0, or -1 if there is none.",
+  "io": [
+   "n, then n integers",
+   "the length or -1"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static int largSubArray(int ar[], int n) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    System.out.println(Result.largSubArray(read(sc, n), n));\n  }\n}",
+  "hint": "Keep a running sum. If the running sum has the same value at two positions, everything between them adds up to 0. So store in a HashMap the first position of each sum, starting with sum 0 at position -1. When a sum comes back, i - first position is a length.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static int largSubArray(int ar[], int n) {\n    Map<Integer, Integer> first = new HashMap<>();\n    first.put(0, -1);\n    int sum = 0, best = -1;\n    for (int i = 0; i < n; i++) {\n      sum += ar[i];\n      if (first.containsKey(sum)) best = Math.max(best, i - first.get(sum));\n      else first.put(sum, i);\n    }\n    return best;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    System.out.println(Result.largSubArray(read(sc, n), n));\n  }\n}",
+  "inputs": [
+   "8\n11 2 -2 10 1 -4 -7 19",
+   "3\n1 2 3",
+   "4\n1 -1 2 -2",
+   "1\n0",
+   "6\n5 0 0 0 7 0",
+   "7\n3 4 -7 1 2 -3 9"
+  ],
+  "expected": [
+   "6",
+   "-1",
+   "4",
+   "1",
+   "3",
+   "6"
+  ]
+ },
+ {
+  "n": "Q1",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Reverse a given queue",
+  "q": "Write reverseQueue(q). It turns the order of the queue around. The queue is the small class QueueArray below, not one from java.util.",
+  "io": [
+   "t test cases; each has n (up to 100), then n integers in the order they join",
+   "the reversed queue, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass QueueArray {\n  int SIZE = 100;\n  int front = -1;\n  int rear = -1;\n  int array[] = new int[SIZE];\n\n  void enqueue(int item) {\n    if (front == -1) front = 0;\n    array[++rear] = item;\n  }\n\n  void dequeue() {\n    if (front == rear) front = rear = -1;\n    else front++;\n  }\n}\n\nclass Result {\n  static void reverseQueue(QueueArray q) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      QueueArray q = new QueueArray();\n      int n = sc.nextInt();\n      for (int i = 0; i < n; i++) q.enqueue(sc.nextInt());\n      Result.reverseQueue(q);\n      StringBuilder sb = new StringBuilder();\n      for (int i = q.front; i >= 0 && i <= q.rear; i++) sb.append(q.array[i]).append(\" \");\n      System.out.println(sb.toString().trim());\n    }\n  }\n}",
+  "hint": "Take out everything from the front and push it on a stack, then put it back with enqueue. dequeue() returns nothing here, so read q.array[q.front] first. The queue is empty when front is -1.",
+  "sol": "import java.util.*;\n\nclass QueueArray {\n  int SIZE = 100;\n  int front = -1;\n  int rear = -1;\n  int array[] = new int[SIZE];\n\n  void enqueue(int item) {\n    if (front == -1) front = 0;\n    array[++rear] = item;\n  }\n\n  void dequeue() {\n    if (front == rear) front = rear = -1;\n    else front++;\n  }\n}\n\nclass Result {\n  static void reverseQueue(QueueArray q) {\n    Deque<Integer> stack = new ArrayDeque<>();\n    while (q.front != -1) {\n      stack.push(q.array[q.front]);\n      q.dequeue();\n    }\n    while (!stack.isEmpty()) q.enqueue(stack.pop());\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      QueueArray q = new QueueArray();\n      int n = sc.nextInt();\n      for (int i = 0; i < n; i++) q.enqueue(sc.nextInt());\n      Result.reverseQueue(q);\n      StringBuilder sb = new StringBuilder();\n      for (int i = q.front; i >= 0 && i <= q.rear; i++) sb.append(q.array[i]).append(\" \");\n      System.out.println(sb.toString().trim());\n    }\n  }\n}",
+  "inputs": [
+   "2\n4\n1 2 3 4\n5\n10 20 30 50 40",
+   "1\n3\n5 6 7",
+   "2\n2\n1 2\n3\n9 9 1",
+   "1\n10\n1 2 3 4 5 6 7 8 9 10",
+   "1\n4\n-1 0 -1 5",
+   "3\n2\n8 7\n2\n6 5\n2\n4 3"
+  ],
+  "expected": [
+   "4 3 2 1\n40 50 30 20 10",
+   "7 6 5",
+   "2 1\n1 9 9",
+   "10 9 8 7 6 5 4 3 2 1",
+   "5 -1 0 -1",
+   "7 8\n5 6\n3 4"
+  ]
+ },
+ {
+  "n": "Q2",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Connect the sticks of different lengths with minimum cost",
+  "q": "Joining two sticks costs the sum of their lengths, and gives one stick of that length. Write connectCost(lengths, n). It returns the lowest total cost to join all sticks into one.",
+  "io": [
+   "t test cases; each has n, then n lengths (n up to 100000)",
+   "the lowest cost, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static int connectCost(int lengths[], int n) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      System.out.println(Result.connectCost(read(sc, n), n));\n    }\n  }\n}",
+  "hint": "Always join the two shortest. A PriorityQueue gives you the shortest with poll(). While more than one stick is left: take two, add their sum to the cost, put the sum back.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static int connectCost(int lengths[], int n) {\n    PriorityQueue<Integer> sticks = new PriorityQueue<>();\n    for (int x : lengths) sticks.add(x);\n    int cost = 0;\n    while (sticks.size() > 1) {\n      int joined = sticks.poll() + sticks.poll();\n      cost += joined;\n      sticks.add(joined);\n    }\n    return cost;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      System.out.println(Result.connectCost(read(sc, n), n));\n    }\n  }\n}",
+  "inputs": [
+   "2\n3\n3 6 1\n4\n4 2 3 6",
+   "1\n1\n7",
+   "2\n2\n5 5\n5\n1 1 1 1 1",
+   "1\n6\n1000 1 1000 1 1000 1",
+   "1\n8\n8 7 6 5 4 3 2 1",
+   "2\n3\n10 20 30\n4\n2 2 3 3"
+  ],
+  "expected": [
+   "14\n29",
+   "0",
+   "10\n12",
+   "6011",
+   "102",
+   "90\n20"
+  ]
+ },
+ {
+  "n": "Q3",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Connect the rods for maximum reward",
+  "q": "Joining two rods earns the sum of their lengths, and gives one rod of that length. Write maxReward(lengths, n). It returns the highest total you can earn by joining all rods into one.",
+  "io": [
+   "t test cases; each has n, then n lengths (n up to 100000)",
+   "the highest reward, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Result {\n  static long maxReward(int lengths[], int n) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      System.out.println(Result.maxReward(read(sc, n), n));\n    }\n  }\n}",
+  "hint": "The opposite of the sticks: always join the two longest. Use a PriorityQueue with Collections.reverseOrder(). The total can be very large, so it must be a long.",
+  "sol": "import java.util.*;\n\nclass Result {\n  static long maxReward(int lengths[], int n) {\n    PriorityQueue<Integer> rods = new PriorityQueue<>(Collections.reverseOrder());\n    for (int x : lengths) rods.add(x);\n    long reward = 0;\n    while (rods.size() > 1) {\n      int joined = rods.poll() + rods.poll();\n      reward += joined;\n      rods.add(joined);\n    }\n    return reward;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt();\n      System.out.println(Result.maxReward(read(sc, n), n));\n    }\n  }\n}",
+  "inputs": [
+   "2\n3\n3 6 1\n4\n4 2 3 6",
+   "1\n1\n7",
+   "2\n2\n5 5\n5\n1 1 1 1 1",
+   "1\n6\n1000 1 1000 1 1000 1",
+   "1\n8\n1 2 3 4 5 6 7 8",
+   "2\n3\n10 20 30\n4\n2 2 3 3"
+  ],
+  "expected": [
+   "19\n38",
+   "0",
+   "10\n14",
+   "14006",
+   "196",
+   "110\n24"
+  ]
+ },
+ {
+  "n": "Q4",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Conveyor Belt Product Reverser",
+  "q": "Products wait in a queue, given as an array from front to rear. Write reverseQueue(arr). It returns a new array with the products in reverse order. Use a stack.",
+  "io": [
+   "n, then n integers",
+   "the reversed queue in one line"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int[] reverseQueue(int[] arr) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    print(new Solution().reverseQueue(read(sc, sc.nextInt())));\n  }\n}",
+  "hint": "Push every element on an ArrayDeque, then pop them one by one into the result: last in, first out.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int[] reverseQueue(int[] arr) {\n    Deque<Integer> stack = new ArrayDeque<>();\n    for (int x : arr) stack.push(x);\n    int[] result = new int[arr.length];\n    for (int i = 0; i < result.length; i++) result[i] = stack.pop();\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    print(new Solution().reverseQueue(read(sc, sc.nextInt())));\n  }\n}",
+  "inputs": [
+   "5\n1 2 3 4 5",
+   "3\n10 20 30",
+   "1\n7",
+   "2\n-1 -2",
+   "6\n4 4 5 5 6 6",
+   "8\n100000 -100000 0 1 2 3 4 5"
+  ],
+  "expected": [
+   "5 4 3 2 1",
+   "30 20 10",
+   "7",
+   "-2 -1",
+   "6 6 5 5 4 4",
+   "5 4 3 2 1 0 -100000 100000"
+  ]
+ },
+ {
+  "n": "Q5",
+  "stage": "Q",
+  "kind": "exam10",
+  "title": "Design Phone Directory",
+  "q": "Write the class PhoneDirectory. The constructor makes the numbers 0 to maxNumbers - 1 free. get() gives out the number that has been free the longest, or -1 if none is free. check(number) tells whether a number is free. release(number) makes it free again; it then waits behind the other free numbers. All of them should be quick.",
+  "io": [
+   "maxNumbers, then one command per line: get, check x or release x",
+   "one line for every get and every check"
+  ],
+  "start": "import java.util.*;\n\nclass PhoneDirectory {\n  public PhoneDirectory(int maxNumbers) {\n    // Write your code here\n  }\n\n  public int get() {\n    // Write your code here\n  }\n\n  public boolean check(int number) {\n    // Write your code here\n  }\n\n  public void release(int number) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    PhoneDirectory d = new PhoneDirectory(sc.nextInt());\n    while (sc.hasNext()) {\n      String cmd = sc.next();\n      if (cmd.equals(\"get\")) System.out.println(d.get());\n      else if (cmd.equals(\"check\")) System.out.println(d.check(sc.nextInt()));\n      else d.release(sc.nextInt());\n    }\n  }\n}",
+  "hint": "Two fields: a Queue<Integer> for the order in which numbers are given out, and a HashSet<Integer> of the free numbers for check(). Change both together. In release, add to the queue only if the number was not free already.",
+  "sol": "import java.util.*;\n\nclass PhoneDirectory {\n  private Queue<Integer> waiting = new LinkedList<>();\n  private Set<Integer> free = new HashSet<>();\n\n  public PhoneDirectory(int maxNumbers) {\n    for (int i = 0; i < maxNumbers; i++) {\n      waiting.offer(i);\n      free.add(i);\n    }\n  }\n\n  public int get() {\n    if (waiting.isEmpty()) return -1;\n    int number = waiting.poll();\n    free.remove(number);\n    return number;\n  }\n\n  public boolean check(int number) {\n    return free.contains(number);\n  }\n\n  public void release(int number) {\n    if (free.add(number)) waiting.offer(number);\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    PhoneDirectory d = new PhoneDirectory(sc.nextInt());\n    while (sc.hasNext()) {\n      String cmd = sc.next();\n      if (cmd.equals(\"get\")) System.out.println(d.get());\n      else if (cmd.equals(\"check\")) System.out.println(d.check(sc.nextInt()));\n      else d.release(sc.nextInt());\n    }\n  }\n}",
+  "inputs": [
+   "3\nget\nget\ncheck 0\ncheck 2\nrelease 0\nget\ncheck 0",
+   "1\nget\nget\nrelease 0\nget",
+   "2\ncheck 0\ncheck 1\nget\ncheck 0",
+   "2\nrelease 1\nget\nget\nget",
+   "3\nget\nget\nget\nrelease 2\nrelease 0\nrelease 2\nget\nget\nget",
+   "4\nget\nrelease 0\nget\nget\nget\nget\ncheck 3"
+  ],
+  "expected": [
+   "0\n1\nfalse\ntrue\n2\ntrue",
+   "0\n-1\n0",
+   "true\ntrue\n0\nfalse",
+   "0\n1\n-1",
+   "0\n1\n2\n2\n0\n-1",
+   "0\n1\n2\n3\n0\nfalse"
+  ]
+ },
+ {
+  "n": "Q6",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Generate Binary Numbers using Queue",
+  "q": "Write generateBinaryNumbers(n). It returns the binary numbers of 1 to n as strings. Use a queue: start with \"1\"; take the front out, keep it, and put front + \"0\" and front + \"1\" at the end.",
+  "io": [
+   "n (up to 10000)",
+   "the n binary numbers in one line"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public String[] generateBinaryNumbers(int n) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    System.out.println(String.join(\" \", new Solution().generateBinaryNumbers(sc.nextInt())));\n  }\n}",
+  "hint": "Queue<String> q = new LinkedList<>(). Loop n times: poll, store in the result array, offer the two children.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public String[] generateBinaryNumbers(int n) {\n    String[] result = new String[n];\n    Queue<String> queue = new LinkedList<>();\n    queue.offer(\"1\");\n    for (int i = 0; i < n; i++) {\n      String s = queue.poll();\n      result[i] = s;\n      queue.offer(s + \"0\");\n      queue.offer(s + \"1\");\n    }\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    System.out.println(String.join(\" \", new Solution().generateBinaryNumbers(sc.nextInt())));\n  }\n}",
+  "inputs": [
+   "5",
+   "3",
+   "1",
+   "2",
+   "16",
+   "33"
+  ],
+  "expected": [
+   "1 10 11 100 101",
+   "1 10 11",
+   "1",
+   "1 10",
+   "1 10 11 100 101 110 111 1000 1001 1010 1011 1100 1101 1110 1111 10000",
+   "1 10 11 100 101 110 111 1000 1001 1010 1011 1100 1101 1110 1111 10000 10001 10010 10011 10100 10101 10110 10111 11000 11001 11010 11011 11100 11101 11110 11111 100000 100001"
+  ]
+ },
+ {
+  "n": "Q7",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "K-th Largest Element in an Array",
+  "q": "Write findKthLargest(nums, k). It returns the k-th largest element; repeated values count one by one. Use a PriorityQueue that never holds more than k numbers.",
+  "io": [
+   "n and k, then n integers (n up to 100000)",
+   "the k-th largest element"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int findKthLargest(int[] nums, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), k = sc.nextInt();\n    System.out.println(new Solution().findKthLargest(read(sc, n), k));\n  }\n}",
+  "hint": "A normal PriorityQueue has the smallest on top. Add each number; if the size is above k, poll() throws away the smallest. At the end the k largest are left, and peek() is the smallest of them.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int findKthLargest(int[] nums, int k) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>();\n    for (int x : nums) {\n      heap.add(x);\n      if (heap.size() > k) heap.poll();\n    }\n    return heap.peek();\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), k = sc.nextInt();\n    System.out.println(new Solution().findKthLargest(read(sc, n), k));\n  }\n}",
+  "inputs": [
+   "6 2\n3 2 1 5 6 4",
+   "9 4\n3 2 3 1 2 4 5 5 6",
+   "1 1\n1",
+   "5 5\n10 -10 0 5 -5",
+   "4 2\n7 7 7 1",
+   "8 3\n-1 -2 -3 -4 -5 -6 -7 -8"
+  ],
+  "need": [
+   [
+    "PriorityQueue",
+    "The question asks for a PriorityQueue."
+   ]
+  ],
+  "expected": [
+   "5",
+   "4",
+   "1",
+   "-10",
+   "7",
+   "-3"
+  ]
+ },
+ {
+  "n": "Q8",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "K-th Smallest Element",
+  "q": "Write findKthSmallest(nums, k). It returns the k-th smallest element; repeated values count one by one. Use a PriorityQueue with the largest on top that never holds more than k numbers.",
+  "io": [
+   "n and k, then n integers (n up to 100000)",
+   "the k-th smallest element"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int findKthSmallest(int[] nums, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), k = sc.nextInt();\n    System.out.println(new Solution().findKthSmallest(read(sc, n), k));\n  }\n}",
+  "hint": "new PriorityQueue<>(Collections.reverseOrder()) has the largest on top. Add each number; if the size is above k, poll() throws away the largest. peek() is the answer.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int findKthSmallest(int[] nums, int k) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());\n    for (int x : nums) {\n      heap.add(x);\n      if (heap.size() > k) heap.poll();\n    }\n    return heap.peek();\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), k = sc.nextInt();\n    System.out.println(new Solution().findKthSmallest(read(sc, n), k));\n  }\n}",
+  "inputs": [
+   "6 2\n3 2 1 5 6 4",
+   "9 4\n3 2 3 1 2 4 5 5 6",
+   "1 1\n1",
+   "5 5\n10 -10 0 5 -5",
+   "4 2\n7 1 1 1",
+   "8 3\n-1 -2 -3 -4 -5 -6 -7 -8"
+  ],
+  "need": [
+   [
+    "PriorityQueue",
+    "The question asks for a PriorityQueue."
+   ]
+  ],
+  "expected": [
+   "2",
+   "3",
+   "1",
+   "10",
+   "1",
+   "-6"
+  ]
+ },
+ {
+  "n": "Q9",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Library Book Return Queue",
+  "q": "A queue of books is given as an array, front first. Write reverseKElements(arr, k). It turns around the order of the first k books; the others stay where they are.",
+  "io": [
+   "t test cases; each has n and k (1 to n), then n integers",
+   "the new queue, one line per test case"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int[] reverseKElements(int[] arr, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), k = sc.nextInt();\n      print(new Solution().reverseKElements(read(sc, n), k));\n    }\n  }\n}",
+  "hint": "Push the first k on a stack and pop them back into places 0 to k - 1. Or swap with two indexes: i = 0 and j = k - 1, until they meet.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int[] reverseKElements(int[] arr, int k) {\n    Deque<Integer> stack = new ArrayDeque<>();\n    for (int i = 0; i < k; i++) stack.push(arr[i]);\n    for (int i = 0; i < k; i++) arr[i] = stack.pop();\n    return arr;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int t = sc.nextInt();\n    while (t-- > 0) {\n      int n = sc.nextInt(), k = sc.nextInt();\n      print(new Solution().reverseKElements(read(sc, n), k));\n    }\n  }\n}",
+  "inputs": [
+   "2\n4 2\n1 2 3 4\n5 3\n10 20 30 40 50",
+   "1\n3 3\n7 8 9",
+   "1\n5 1\n100 200 300 400 500",
+   "2\n1 1\n4\n2 2\n1 2",
+   "1\n6 5\n1 2 3 4 5 6",
+   "1\n8 4\n9 9 8 8 7 7 6 6"
+  ],
+  "expected": [
+   "2 1 3 4\n30 20 10 40 50",
+   "9 8 7",
+   "100 200 300 400 500",
+   "4\n2 1",
+   "5 4 3 2 1 6",
+   "8 8 9 9 7 7 6 6"
+  ]
+ },
+ {
+  "n": "Q10",
+  "stage": "Q",
+  "kind": "exam10",
+  "title": "Merge K Sorted Arrays",
+  "q": "Write mergeKArrays(arrays). Every array is already sorted. It returns one sorted array with all elements. Use a PriorityQueue that holds the next element of each array.",
+  "io": [
+   "k, then k arrays, each as its size (can be 0) and its elements",
+   "the merged array in one line; an empty line if there is nothing"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int[] mergeKArrays(int[][] arrays) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int[][] arrays = new int[sc.nextInt()][];\n    for (int i = 0; i < arrays.length; i++) arrays[i] = read(sc, sc.nextInt());\n    print(new Solution().mergeKArrays(arrays));\n  }\n}",
+  "hint": "Put int[] { value, array number, position } in the queue, ordered by value. Start with the first element of every array that is not empty. Take the smallest out, write it to the result, and put in the next element of the same array.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int[] mergeKArrays(int[][] arrays) {\n    PriorityQueue<int[]> heap = new PriorityQueue<>(new Comparator<int[]>() {\n      public int compare(int[] a, int[] b) {\n        return Integer.compare(a[0], b[0]);\n      }\n    });\n    int total = 0;\n    for (int i = 0; i < arrays.length; i++) {\n      total += arrays[i].length;\n      if (arrays[i].length > 0) heap.add(new int[] { arrays[i][0], i, 0 });\n    }\n    int[] result = new int[total];\n    for (int k = 0; k < total; k++) {\n      int[] top = heap.poll();\n      result[k] = top[0];\n      int from = top[1], next = top[2] + 1;\n      if (next < arrays[from].length) heap.add(new int[] { arrays[from][next], from, next });\n    }\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int[][] arrays = new int[sc.nextInt()][];\n    for (int i = 0; i < arrays.length; i++) arrays[i] = read(sc, sc.nextInt());\n    print(new Solution().mergeKArrays(arrays));\n  }\n}",
+  "inputs": [
+   "3\n3\n1 4 5\n3\n1 3 4\n2\n2 6",
+   "1\n0\n",
+   "2\n2\n1 2\n1\n3",
+   "0",
+   "4\n1\n9\n0\n\n2\n-5 10\n3\n-7 -6 100",
+   "3\n2\n1 1\n2\n1 1\n2\n0 2"
+  ],
+  "need": [
+   [
+    "PriorityQueue",
+    "The question asks for a PriorityQueue."
+   ]
+  ],
+  "expected": [
+   "1 1 2 3 4 4 5 6",
+   "",
+   "1 2 3",
+   "",
+   "-7 -6 -5 9 10 100",
+   "0 1 1 1 1 2"
+  ]
+ },
+ {
+  "n": "Q11",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Merge Two Sorted Arrays using Heap",
+  "q": "Write mergeSortedArrays(arr1, arr2). Both arrays are sorted. It returns one sorted array with all elements. Use a PriorityQueue.",
+  "io": [
+   "n1 and n1 integers, then n2 and n2 integers (a size can be 0)",
+   "the merged array in one line"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int[] mergeSortedArrays(int[] arr1, int[] arr2) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    print(new Solution().mergeSortedArrays(read(sc, sc.nextInt()), read(sc, sc.nextInt())));\n  }\n}",
+  "hint": "The simple way: add all elements of both arrays to a PriorityQueue and poll() them one after the other into the result.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int[] mergeSortedArrays(int[] arr1, int[] arr2) {\n    PriorityQueue<Integer> heap = new PriorityQueue<>();\n    for (int x : arr1) heap.add(x);\n    for (int x : arr2) heap.add(x);\n    int[] result = new int[arr1.length + arr2.length];\n    for (int i = 0; i < result.length; i++) result[i] = heap.poll();\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    print(new Solution().mergeSortedArrays(read(sc, sc.nextInt()), read(sc, sc.nextInt())));\n  }\n}",
+  "inputs": [
+   "3\n1 3 5\n4\n2 4 6 8",
+   "2\n10 20\n3\n5 15 25",
+   "0\n\n1\n7",
+   "2\n-5 -5\n0\n",
+   "3\n1 1 1\n3\n1 1 2",
+   "4\n-100000 0 1 100000\n3\n-1 0 99999"
+  ],
+  "need": [
+   [
+    "PriorityQueue",
+    "The question asks for a PriorityQueue."
+   ]
+  ],
+  "expected": [
+   "1 2 3 4 5 6 8",
+   "5 10 15 20 25",
+   "7",
+   "-5 -5",
+   "1 1 1 1 1 2",
+   "-100000 -1 0 0 1 99999 100000"
+  ]
+ },
+ {
+  "n": "Q12",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Mirror Image Queue",
+  "q": "Write mirrorQueue(arr). It returns the names of the queue followed by the same names in reverse order.",
+  "io": [
+   "n, then n words, one per line",
+   "the mirrored queue in one line"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public String[] mirrorQueue(String[] arr) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    String[] arr = new String[sc.nextInt()];\n    for (int i = 0; i < arr.length; i++) arr[i] = sc.next();\n    System.out.println(String.join(\" \", new Solution().mirrorQueue(arr)));\n  }\n}",
+  "hint": "The result has 2 * n places. Name i goes to place i and also to place 2 * n - 1 - i.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public String[] mirrorQueue(String[] arr) {\n    int n = arr.length;\n    String[] result = new String[2 * n];\n    for (int i = 0; i < n; i++) {\n      result[i] = arr[i];\n      result[2 * n - 1 - i] = arr[i];\n    }\n    return result;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    String[] arr = new String[sc.nextInt()];\n    for (int i = 0; i < arr.length; i++) arr[i] = sc.next();\n    System.out.println(String.join(\" \", new Solution().mirrorQueue(arr)));\n  }\n}",
+  "inputs": [
+   "2\nCode\nQuotient",
+   "1\nHello",
+   "3\nA\nB\nC",
+   "2\nx\nx",
+   "4\n1\n2\n3\n4",
+   "5\nred\nblue\nred\ngreen\npink"
+  ],
+  "expected": [
+   "Code Quotient Quotient Code",
+   "Hello Hello",
+   "A B C C B A",
+   "x x x x",
+   "1 2 3 4 4 3 2 1",
+   "red blue red green pink pink green red blue red"
+  ]
+ },
+ {
+  "n": "Q13",
+  "stage": "Q",
+  "kind": "exam5",
+  "title": "Reverse First K Elements of Queue",
+  "q": "People wait in a queue, given as an array, front first. Write reverseFirstK(queue, k). It turns around the order of the first k people and returns the array. k can be 0. Use a stack.",
+  "io": [
+   "n and k (0 to n), then n integers",
+   "the new queue in one line"
+  ],
+  "start": "import java.util.*;\n\nclass Solution {\n  public int[] reverseFirstK(int[] queue, int k) {\n    // Write your code here\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), k = sc.nextInt();\n    print(new Solution().reverseFirstK(read(sc, n), k));\n  }\n}",
+  "hint": "Push the first k elements on an ArrayDeque, then pop them into places 0 to k - 1. With k = 0 both loops simply do nothing.",
+  "sol": "import java.util.*;\n\nclass Solution {\n  public int[] reverseFirstK(int[] queue, int k) {\n    Deque<Integer> stack = new ArrayDeque<>();\n    for (int i = 0; i < k; i++) stack.push(queue[i]);\n    for (int i = 0; i < k; i++) queue[i] = stack.pop();\n    return queue;\n  }\n}\n\n// This part reads the input and prints the result. Leave it as it is.\npublic class Main {\n  static int[] read(Scanner sc, int n) {\n    int[] a = new int[n];\n    for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n    return a;\n  }\n\n  static void print(int[] a) {\n    StringBuilder sb = new StringBuilder();\n    for (int x : a) sb.append(x).append(\" \");\n    System.out.println(sb.toString().trim());\n  }\n\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt(), k = sc.nextInt();\n    print(new Solution().reverseFirstK(read(sc, n), k));\n  }\n}",
+  "inputs": [
+   "5 3\n1 2 3 4 5",
+   "3 2\n10 20 30",
+   "3 0\n1 2 3",
+   "1 1\n5",
+   "4 4\n1 2 3 4",
+   "7 6\n-1 -2 -3 -4 -5 -6 -7"
+  ],
+  "expected": [
+   "3 2 1 4 5",
+   "20 10 30",
+   "1 2 3",
+   "5",
+   "4 3 2 1",
+   "-6 -5 -4 -3 -2 -1 -7"
   ]
  }
 ];

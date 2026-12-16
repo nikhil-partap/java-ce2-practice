@@ -1,22 +1,25 @@
-// Builds topics/steps.js from steps-1.js and steps-2.js. Expected outputs are never typed by hand:
+// Builds topics/steps.js from steps-1.js and steps-2.js (the learning path) and steps-3.js (the exam questions). Expected outputs are never typed by hand:
 // every model solution is compiled and run on the local JDK with the same harness the site uses.
 // Also checks that every starter really fails, that outputs are the same on a second run, and the MCQs marked run:true.
 // Usage: node tools/build.js [id ...]   (with ids: only check those, write nothing)
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const harness = fs.readFileSync(__dirname + '/harness.java', 'utf8');
 const only = process.argv.slice(2), b64 = s => Buffer.from(s).toString('base64');
-const stages = [], steps = [], bad = [];
+const stages = [], steps = [], bad = [], wants = {};
 const T = (id, lect, title, sub) => stages.push({ id, lect, title, sub });
-const S = (n, kind, title, q, io, learn, hint, code, inputs, need) => {
+const S = (n, kind, title, q, io, learn, hint, code, inputs, need, want) => {
   const start = code.replace(/«([^¦»]*)(?:¦([^»]*))?»/g, (m, a, b) => b === undefined ? '____' : b);
   const sol = code.replace(/«([^¦»]*)(?:¦[^»]*)?»/g, '$1');
   const s = { n, stage: stages[stages.length - 1].id, kind, title, q, io, start, hint, sol, inputs };
   if (learn) s.learn = { t: learn[0], c: learn[1] };
   if (need) s.need = need.map(([re, msg]) => [re.source, msg]);
-  steps.push(s);
+  steps.push(s); wants[n] = want || [];
 };
 require('./steps-1.js')(T, S);
 require('./steps-2.js')(T, S);
+const path1 = steps.length, stages1 = stages.length;   // what follows is the exam part
+require('./steps-3.js')(T, S);
+if (path1 > 30) bad.push('the learning path has ' + path1 + ' steps, more than 30');
 
 function run(code, inputs) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jp-'));
@@ -40,6 +43,7 @@ for (const s of steps) {
   if (JSON.stringify(a.out) !== JSON.stringify(b.out)) bad.push(s.n + ' gives different outputs on two runs');
   (s.need || []).forEach(([re]) => { if (!new RegExp(re).test(s.sol)) bad.push(s.n + ' solution breaks its own rule ' + re); });
   s.expected = a.out;
+  wants[s.n].forEach((w, i) => { if (w !== null && tidy(w) !== a.out[i]) bad.push(`${s.n} sample ${i + 1}: TestPad says ${JSON.stringify(w)}, the solution says ${JSON.stringify(a.out[i])}`); });
   if (s.start.includes('____')) { if (s.kind !== 'gap') bad.push(s.n + ' has ____ but is not a gap step'); }
   else {
     const w = run(s.start, s.inputs);
@@ -63,7 +67,8 @@ if (!only.length) {
 }
 if (bad.length) { console.error('\nPROBLEMS\n' + bad.join('\n')); process.exit(1); }
 if (!only.length) {
-  fs.writeFileSync(__dirname + '/../topics/steps.js', '// Built by tools/build.js. Do not edit by hand; the source is tools/steps-1.js and steps-2.js.\nwindow.STAGES = ' + JSON.stringify(stages, null, 1) + ';\nwindow.STEPS = ' + JSON.stringify(steps, null, 1) + ';\n'
+  fs.writeFileSync(__dirname + '/../topics/steps.js', '// Built by tools/build.js. Do not edit by hand; the source is tools/steps-1.js to steps-3.js.\nwindow.STAGES = ' + JSON.stringify(stages.slice(0, stages1), null, 1) + ';\nwindow.STEPS = ' + JSON.stringify(steps.slice(0, path1), null, 1)
+    + ';\n// The four TestPad assignments, as exam questions.\nwindow.EXAM_SETS = ' + JSON.stringify(stages.slice(stages1), null, 1) + ';\nwindow.EXAM = ' + JSON.stringify(steps.slice(path1), null, 1) + ';\n'
     + '// The harness that runs all test cases in one go (tools/harness.java).\nwindow.HARNESS = ' + JSON.stringify(harness) + ';\n');
-  console.log('\nwrote', steps.length, 'steps,', window.MCQ.reduce((a, t) => a + t.questions.length, 0), 'MCQs');
+  console.log('\nwrote', path1, 'steps,', steps.length - path1, 'exam questions,', window.MCQ.reduce((a, t) => a + t.questions.length, 0), 'MCQs');
 }
